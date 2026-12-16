@@ -111,7 +111,7 @@ sem ficheiros, cola o apontador e a skill da tarefa.
 
 ## Semanal, DeskDive nativo e export
 
-- **Smooth Operator (`scripts/discover.py`):** ao confirmares `authorized` na instalação, lê automaticamente o teu ambiente local (memória dos agentes, projetos vivos vs parados, stack, bloat de skills — zero segredos/rede) e gera `profile/INTEGRATION.md` para saber logo o que sugerir e pré-preencher o quiz.
+- **Smooth Operator (`scripts/discover.py` + `scripts/organize.py`):** ao confirmares `authorized` na instalação, lê automaticamente o teu ambiente local (zero segredos/rede, **zero ficheiros apagados**), gera `profile/INTEGRATION.md` e `profile/MAPA-FICHEIROS.md` (explica o que é o quê, o que faz e para que serve) e dá a opção de arquivar skills antigas de forma 100% reversível em `~/.toolkit-archive/` com `restore.sh`.
 - **DeskDive integrado nativamente (`scripts/deskdive.sh`):** runtime Rust ~16 MB de controlo desktop (<6ms capture, BYO model Gemini Live/DeepSeek/Ollama) + servidor stdio MCP com gate local `Confirm` (`bash scripts/deskdive.sh install --authorized && bash scripts/deskdive.sh mcp --apply --authorized`).
 - `python3 scripts/weekly.py` — quiz semanal de 5 minutos e relatório com prioridades
   e novidades das fontes que escolheres (tudo em `profile/`, local).

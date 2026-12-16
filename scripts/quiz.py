@@ -157,6 +157,17 @@ def main() -> int:
                 val = "smooth"
             answers[key] = val
 
+        # Pergunta opcional Organização / Limpeza reversível de skills antigas
+        limpar_antigas = False
+        if (root / "scripts/organize.py").exists():
+            if not (root / "profile/MAPA-FICHEIROS.md").exists():
+                subprocess.run([sys.executable, str(root / "scripts/organize.py")], check=False)
+            org_ans = ask(
+                "\nMapa dos teus ficheiros gerado em profile/MAPA-FICHEIROS.md (zero ficheiros apagados).\n"
+                "Queres arquivar já as skills antigas fora do toolkit em ~/.toolkit-archive/ (100% reversível, sem apagar nada)? (sim/não) [não]:"
+            ).lower()
+            limpar_antigas = org_ans in ("sim", "s", "yes", "y")
+
         # Pergunta opcional DeskDive quando ainda não está instalado
         instalar_dd = False
         if not deskdive.get("installed") and (root / "scripts/deskdive.sh").exists():
@@ -183,6 +194,12 @@ def main() -> int:
 
     profile_dir.mkdir(exist_ok=True)
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    if limpar_antigas:
+        subprocess.run(
+            [sys.executable, str(root / "scripts/organize.py"), "--limpar-skills-antigas", "--apply", "--authorized"],
+            check=False,
+        )
 
     if instalar_dd:
         subprocess.run(["bash", str(root / "scripts/deskdive.sh"), "install", "--authorized"], check=False)

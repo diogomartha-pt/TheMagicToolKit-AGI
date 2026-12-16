@@ -9,7 +9,7 @@ say_warn(){ echo "  !!   $1"; warn=$((warn+1)); }
 say_fail(){ echo "  XX   $1"; fail=$((fail+1)); }
 
 echo "== Verificação do setup: $ROOT"
-for f in SKILL.md AGENTS.md BOOTSTRAP.md _shared/REGRAS.md quiz/QUIZ.md scripts/install.sh scripts/discover.py scripts/deskdive.sh hooks/session-start.sh; do
+for f in SKILL.md AGENTS.md BOOTSTRAP.md _shared/REGRAS.md quiz/QUIZ.md scripts/install.sh scripts/discover.py scripts/organize.py scripts/deskdive.sh hooks/session-start.sh; do
   [ -f "$ROOT/$f" ] && say_ok "existe $f" || say_fail "falta $f"
 done
 
@@ -23,6 +23,10 @@ if [ -f "$ROOT/profile/INTEGRATION.md" ]; then
   say_ok "leitura integral Smooth Operator gerada (profile/INTEGRATION.md)"
 elif [ -f "$ROOT/profile/AUTHORIZED.md" ]; then
   say_warn "falta leitura Smooth Operator (corre python3 scripts/discover.py)"
+fi
+
+if [ -f "$ROOT/profile/MAPA-FICHEIROS.md" ]; then
+  say_ok "mapa de organização gerado sem apagar nada (profile/MAPA-FICHEIROS.md)"
 fi
 
 if [ -f "$ROOT/profile/PROFILE.md" ]; then

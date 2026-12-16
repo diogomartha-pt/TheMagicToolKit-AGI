@@ -182,12 +182,18 @@ EOF
   if [ "$RUN_SCAN" = 1 ] && [ -f "$ROOT/scripts/discover.py" ]; then
     echo
     python3 "$ROOT/scripts/discover.py"
+    if [ -f "$ROOT/scripts/organize.py" ]; then
+      python3 "$ROOT/scripts/organize.py"
+      python3 "$ROOT/scripts/organize.py" --limpar-skills-antigas
+    fi
   fi
 
   echo
   echo "Próximo passo Smooth Operator:"
-  echo "  1. Revê o mapa e sugestões gerados em: $ROOT/profile/INTEGRATION.md"
-  echo "  2. Fecha o quiz rápido (já pré-preenchido + pergunta semanal): python3 \"$ROOT/scripts/quiz.py\" --authorized"
+  echo "  1. Revê o mapa de integração e o mapa dos teus ficheiros:"
+  echo "     - $ROOT/profile/INTEGRATION.md"
+  echo "     - $ROOT/profile/MAPA-FICHEIROS.md"
+  echo "  2. Fecha o quiz rápido (inclui opção de limpar skills antigas + semanal): python3 \"$ROOT/scripts/quiz.py\" --authorized"
 else
   echo
   echo "STATUS: PENDING_AUTHORIZATION"
