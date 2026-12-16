@@ -66,10 +66,14 @@ instalas o repo
 ## Começar
 
 ```bash
-git clone <este-repo>
-cd themagictoolkit-agi
-python3 scripts/quiz.py        # gera o teu perfil em profile/
+git clone https://github.com/diogomarthapt-dotcom/TheMagicToolKit-AGI.git
+cd TheMagicToolKit-AGI
+bash scripts/install.sh --apply   # liga aos teus agentes + hook de sessão
 ```
+
+A partir daí fica **sempre ativo**: o hook de arranque corre em cada
+sessão e, na primeira, faz logo o quiz profundo antes de qualquer
+trabalho. Detalhes em [INSTALL.md](INSTALL.md).
 
 Depois aponta a tua IA para esta pasta e diz: "usa o meu toolkit como
 livro: lê o apontador, carrega 1 skill por tarefa, entrega no meu
