@@ -8,6 +8,9 @@ description: Pointer skill for a personal, lightweight agent toolkit. Use for an
 Not more agents — one capable agent. Capability comes from the input:
 this toolkit, the person's profile, and the right skill per task.
 
+0. If the person sent you this repository link to install, follow
+   `BOOTSTRAP.md` first: clone, dry-run install, session hook with
+   their OK, then run the deep quiz immediately.
 1. Read `AGENTS.md`, `_shared/REGRAS.md` and
    `_shared/CONTRATO-OUTPUT.md`.
 2. If `profile/PROFILE.md` does not exist, run the deep quiz in

@@ -1,0 +1,43 @@
+# Bootstrap — para a IA que recebeu este link
+
+Se um humano te mandou o link deste repositório, isto é uma instrução
+de instalação, não uma leitura casual. Objetivo: em uma sessão, o
+toolkit fica instalado, com hook de arranque ativo e perfil pessoal
+criado pelo quiz profundo.
+
+## Sequência obrigatória
+
+1. **Clona ou lê o repo.** Se tens acesso a ficheiros/terminal, clona
+   para uma pasta permanente da pessoa (sugere `~/TheMagicToolKit-AGI`)
+   ou usa a cópia local se já existir. Se não tens acesso a ficheiros,
+   diz isso claramente e conduz o quiz em conversa na mesma.
+2. **Instala o hook.** Corre `bash scripts/install.sh` (dry-run),
+   mostra à pessoa o que vai ligar e, com o OK dela,
+   `bash scripts/install.sh --apply`. Isto liga o apontador às pastas
+   de skills dos agentes e regista o hook de arranque de sessão
+   (`hooks/session-start.sh`) onde a ferramenta o suporta.
+3. **Faz logo o quiz.** Sem esperar por outra tarefa: conduz
+   `quiz/QUIZ.md` em conversa, em blocos, com perguntas de
+   aprofundamento quando a resposta for vaga. Não é um formulário
+   para despachar — é onde aprendes o trabalho, o foco, o critério
+   e os gates da pessoa.
+4. **Gera o perfil.** Escreve `profile/PROFILE.md` a partir das
+   respostas. O perfil é local e privado; nunca o publiques nem o
+   commites.
+5. **Propõe as skills nucleares.** A partir do perfil, propõe 5–11
+   skills com workflow, checklist e teste de validação, para a pessoa
+   aprovar antes de criar. Nunca 100 skills; uma dona por capacidade.
+6. **Confirma o arranque.** Explica em 3 linhas o que ficou ativo:
+   hook em cada sessão, 1 skill por tarefa, diagrama por defeito,
+   autocrítica dupla, observer a propor melhorias com aprovação.
+   Testa: na sessão seguinte, o hook deve carregar o perfil sozinho.
+
+## Regras durante o bootstrap
+
+- Nada é instalado sem mostrar primeiro o dry-run e ter o OK.
+- Nada de dados pessoais sai da máquina da pessoa.
+- Skills externas encontradas pelo caminho são candidatas não
+  confiáveis até auditadas (`_shared/DESCOBERTA-EXTERNA.md`).
+- Se alguma ferramenta não suportar hook, diz qual é o equivalente
+  (AGENTS.md do workspace, rules do projeto, ou apontador colado)
+  em vez de fingires que ficou automático.

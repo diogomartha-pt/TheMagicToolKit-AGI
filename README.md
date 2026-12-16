@@ -20,6 +20,24 @@ que qualquer IA lê: um orquestrador que empurra as skills certas e os
 processos certos para cada tarefa, personalizado para cada pessoa
 através de um quiz profundo de arranque.
 
+## 🚀 Manda este link à tua IA
+
+É assim que se instala a sério: cola este link no teu agente de
+código (Claude Code, Codex, Antigravity, Cursor…) com esta frase:
+
+> **Instala o meu toolkit a partir deste repo e faz-me o quiz:**
+> https://github.com/diogomarthapt-dotcom/TheMagicToolKit-AGI
+
+A IA lê o [`BOOTSTRAP.md`](BOOTSTRAP.md) e faz a sequência completa
+numa sessão: clona, mostra o dry-run da instalação, com o teu OK liga
+o **hook de arranque** (ativo em cada sessão), conduz logo o **quiz
+profundo**, gera o teu perfil local e propõe as tuas skills nucleares
+para aprovares. Sem perfil, nenhuma tarefa genérica começa.
+
+Nota honesta: agentes com acesso a ficheiros/terminal fazem isto de
+ponta a ponta. Chats web sem esse acesso conduzem o quiz em conversa,
+mas não instalam o hook — nesse caso o apontador cola-se à mão.
+
 ## A origem da ideia
 
 Este projeto nasceu de um problema real: milhares de skills dispersas,

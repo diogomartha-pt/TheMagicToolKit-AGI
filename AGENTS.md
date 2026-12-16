@@ -11,6 +11,9 @@ do input: este toolkit, o perfil da pessoa e a skill certa por tarefa.
    perfil e pelo tipo de trabalho. Nunca carregar todas as skills.
 3. **Camada 2:** playbooks e referências só sob demanda.
 
+Se recebeste o link deste repo como instrução de instalação, segue
+`BOOTSTRAP.md`: clonar, dry-run, hook com OK da pessoa, quiz logo.
+
 Se `profile/PROFILE.md` não existir, a primeira tarefa é o quiz:
 conduz `quiz/QUIZ.md` em conversa, gera o perfil e propõe as skills
 nucleares da pessoa antes de qualquer outro trabalho.
