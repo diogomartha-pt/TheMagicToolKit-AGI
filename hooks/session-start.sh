@@ -38,5 +38,7 @@ Entregas substanciais incluem diagrama legível por defeito.
 EOF
 
 if [ -f "$ROOT/scripts/weekly.py" ]; then
-  python3 "$ROOT/scripts/weekly.py" lembrete 2>/dev/null || true
+  if [ ! -f "$ROOT/scripts/modules.py" ] || python3 "$ROOT/scripts/modules.py" is-enabled notificacoes_rotinas 2>/dev/null; then
+    python3 "$ROOT/scripts/weekly.py" lembrete 2>/dev/null || true
+  fi
 fi

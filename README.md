@@ -109,7 +109,10 @@ livro: lê o apontador, carrega 1 skill por tarefa, entrega no meu
 formato". Funciona com qualquer agente que leia ficheiros; em chats
 sem ficheiros, cola o apontador e a skill da tarefa.
 
-## Semanal, DeskDive nativo e export
+## Mini-App Visual, Módulos à Escolha (de Só Skill Finder a Completo) & Export
+
+- **Não é um pacote forçado (`scripts/modules.py`):** podes usar **apenas o Skill Finder puro (`--preset lite`)** sem DeskDive, sem personalização profunda e sem rotinas — ou ligar à medida (`custom` / `full`) qualquer um dos 7 módulos: *Skill Finder*, *Personalização Profunda*, *DeskDive*, *Procura de Oportunidades*, *Notificações/Rotinas*, *Code Checks* e *Otimização Rust & Stdlib (80–97% poupança de contexto, 0 pacotes externos)*.
+- **Mini-App Visual (`python3 scripts/app.py`):** interface local em `http://127.0.0.1:8765` (100% Python stdlib, zero npm/Electron) com seletor modular, apontador DeskDive, gráficos e diagramas SVG dinâmicos, sugestões, code checks e histórico.
 
 - **Smooth Operator (`discover.py` + `organize.py` + `connections.py` + `evolve.py`):** harness adaptativo centrado na pessoa (customiza-se à tua máquina/memória após `authorized`, sem apagar nada): gera `profile/INTEGRATION.md`, `profile/MAPA-FICHEIROS.md` e `profile/CONNECTIONS.md` (MCPs, APIs/CLIs e Apps que já usas + limpeza reversível de MCPs mortos e skills antigas), aprende após cada tarefa e procura/cria skills e roadmaps diários à tua medida.
 - **DeskDive integrado nativamente (`scripts/deskdive.sh`):** runtime Rust ~16 MB de controlo desktop (<6ms capture, BYO model Gemini Live/DeepSeek/Ollama) + servidor stdio MCP com gate local `Confirm` (`bash scripts/deskdive.sh install --authorized && bash scripts/deskdive.sh mcp --apply --authorized`).

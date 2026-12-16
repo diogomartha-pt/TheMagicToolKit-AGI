@@ -9,7 +9,7 @@ say_warn(){ echo "  !!   $1"; warn=$((warn+1)); }
 say_fail(){ echo "  XX   $1"; fail=$((fail+1)); }
 
 echo "== Verificação do setup: $ROOT"
-for f in SKILL.md AGENTS.md BOOTSTRAP.md _shared/REGRAS.md _shared/SMOOTH-OPERATOR.md quiz/QUIZ.md scripts/install.sh scripts/discover.py scripts/organize.py scripts/connections.py scripts/evolve.py scripts/deskdive.sh hooks/session-start.sh; do
+for f in SKILL.md AGENTS.md BOOTSTRAP.md _shared/REGRAS.md _shared/SMOOTH-OPERATOR.md quiz/QUIZ.md scripts/install.sh scripts/modules.py scripts/app.py scripts/discover.py scripts/organize.py scripts/connections.py scripts/evolve.py scripts/deskdive.sh hooks/session-start.sh; do
   [ -f "$ROOT/$f" ] && say_ok "existe $f" || say_fail "falta $f"
 done
 

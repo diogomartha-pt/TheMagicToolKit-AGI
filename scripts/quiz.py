@@ -128,6 +128,48 @@ def main() -> int:
                 return 1
         print("STATUS: AUTHORIZED")
 
+        # Passo Modular: ninguém é obrigado a levar um pacote monolítico
+        mod_py = root / "scripts/modules.py"
+        chosen_preset = "full"
+        if mod_py.exists() and not (root / "profile/modules.json").exists():
+            mode_ans = ask(
+                "\nEscolhe o teu modo (não precisas de levar tudo):\n"
+                "  1 = Só Skill Finder (lite — sem DeskDive, sem scans profundos, sem rotinas)\n"
+                "  2 = Escolher módulos à medida (custom)\n"
+                "  3 = Smooth Operator Completo (full — recomendado) [3]:"
+            ).strip().lower()
+            if mode_ans in ("1", "lite"):
+                chosen_preset = "lite"
+                subprocess.run([sys.executable, str(mod_py), "preset", "lite"], check=False)
+                profile_dir.mkdir(exist_ok=True)
+                ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                auth_file.write_text(f"# Autorização — {name}\n\n- status: AUTHORIZED\n- data_utc: {ts}\n- preset: lite\n", encoding="utf-8")
+                (profile_dir / "semanal.md").write_text("ativo: nao\ndia: segunda\n", encoding="utf-8")
+                out = profile_dir / "PROFILE.md"
+                out.write_text(
+                    f"# Perfil Modular — {name} (Modo Lite: Só Skill Finder)\n\n"
+                    f"- Status: AUTHORIZED ({ts})\n- Preset: lite (apenas router 1-skill por tarefa ativo)\n",
+                    encoding="utf-8",
+                )
+                print(f"\nSTATUS: AUTHORIZED | Modo Lite (Só Skill Finder) ativo em {out}")
+                return 0
+            elif mode_ans in ("2", "custom"):
+                chosen_preset = "custom"
+                mods_cfg = {"skill_finder": True}
+                for mkey, mlabel in [
+                    ("personalizacao_profunda", "Personalização profunda (memória, ficheiros Zero-Delete e MCPs/Apps)"),
+                    ("deskdive", "DeskDive (controlo desktop Rust + MCP)"),
+                    ("oportunidades", "Procura de oportunidades, novas skills e roadmaps"),
+                    ("notificacoes_rotinas", "Notificações e check-in/relatório semanal"),
+                    ("code_checks", "Code checks (lint anti-slop, PII e verify)"),
+                    ("rust_std_opt", "Otimização Rust & Stdlib 80–100%"),
+                ]:
+                    yn = ask(f"  Ativar módulo '{mlabel}'? (sim/não) [sim]:").lower()
+                    mods_cfg[mkey] = yn not in ("nao", "não", "n", "no")
+                    subprocess.run([sys.executable, str(mod_py), "enable" if mods_cfg[mkey] else "disable", mkey], check=False)
+            else:
+                subprocess.run([sys.executable, str(mod_py), "preset", "full"], check=False)
+
         disc = ensure_discovery(root)
         skills = disc.get("toolkit_skills", [])
         projects = disc.get("projects", [])

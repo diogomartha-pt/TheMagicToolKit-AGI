@@ -23,6 +23,7 @@ AUTHORIZED=0
 LINK_SKILLS=0
 RUN_SCAN=1
 WITH_DESKDIVE=0
+PRESET=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -31,6 +32,8 @@ while [ $# -gt 0 ]; do
     --skills) LINK_SKILLS=1 ;;
     --no-scan) RUN_SCAN=0 ;;
     --with-deskdive|--deskdive) WITH_DESKDIVE=1 ;;
+    --preset|--mode) shift; PRESET="${1:-full}" ;;
+    --lite) PRESET="lite" ;;
     --sources) shift ;; # mantido por compatibilidade; por defeito authorized cobre leitura local integral
     -h|--help)
       sed -n '2,17p' "$0"
@@ -258,6 +261,27 @@ EOF
   echo "STATUS: AUTHORIZED"
   echo "Recibo gravado em: $ROOT/profile/AUTHORIZED.md (local, ignorado pelo git)"
 
+  if [ -f "$ROOT/scripts/modules.py" ]; then
+    if [ -n "$PRESET" ]; then
+      python3 "$ROOT/scripts/modules.py" preset "$PRESET" >/dev/null
+    elif [ ! -f "$ROOT/profile/modules.json" ]; then
+      python3 "$ROOT/scripts/modules.py" preset full >/dev/null
+    fi
+  fi
+
+  if [ "$PRESET" = "lite" ]; then
+    RUN_SCAN=0
+    WITH_DESKDIVE=0
+    if [ ! -f "$ROOT/profile/PROFILE.md" ]; then
+      cat > "$ROOT/profile/PROFILE.md" <<EOF
+# Perfil Modular — $NAME (Modo Lite: Só Skill Finder)
+
+- Status: AUTHORIZED ($TS)
+- Preset: lite (apenas Skill Finder ativo; personalização profunda, DeskDive, oportunidades e rotinas desligados)
+EOF
+    fi
+  fi
+
   if [ "$WITH_DESKDIVE" = 1 ] && [ -f "$ROOT/scripts/deskdive.sh" ]; then
     echo
     bash "$ROOT/scripts/deskdive.sh" install --authorized
@@ -265,16 +289,22 @@ EOF
   fi
 
   if [ "$RUN_SCAN" = 1 ] && [ -f "$ROOT/scripts/discover.py" ]; then
-    echo
-    python3 "$ROOT/scripts/discover.py"
-    if [ -f "$ROOT/scripts/organize.py" ]; then
-      python3 "$ROOT/scripts/organize.py"
-      python3 "$ROOT/scripts/organize.py" --limpar-skills-antigas
-    fi
-    if [ -f "$ROOT/scripts/connections.py" ]; then
-      python3 "$ROOT/scripts/connections.py"
+    if [ ! -f "$ROOT/scripts/modules.py" ] || python3 "$ROOT/scripts/modules.py" is-enabled personalizacao_profunda; then
+      echo
+      python3 "$ROOT/scripts/discover.py"
+      if [ -f "$ROOT/scripts/organize.py" ]; then
+        python3 "$ROOT/scripts/organize.py"
+        python3 "$ROOT/scripts/organize.py" --limpar-skills-antigas
+      fi
+      if [ -f "$ROOT/scripts/connections.py" ]; then
+        python3 "$ROOT/scripts/connections.py"
+      fi
     fi
   fi
+
+  echo
+  echo "Interface visual & seletor modular (100% stdlib, sem pacotes externos):"
+  echo "  python3 \"$ROOT/scripts/app.py\""
 
   echo
   echo "Próximo passo Smooth Operator:"
