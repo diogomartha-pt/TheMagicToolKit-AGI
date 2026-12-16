@@ -1,33 +1,39 @@
 #!/usr/bin/env bash
-# Instalador universal do TheMagicToolKit (pessoal e AGI).
-# Por defeito corre em DRY-RUN: mostra o que vai ligar e que fontes detetou, sem alterar nada.
-# Para aplicar exige autorização explícita ("authorized"):
-#   bash scripts/install.sh                                  # dry-run (STATUS: PENDING_AUTHORIZATION)
-#   bash scripts/install.sh --apply --authorized             # instala e grava recibo AUTHORIZED
-#   bash scripts/install.sh --apply --authorized --skills    # liga também cada skill individualmente
-#   bash scripts/install.sh --apply                          # em terminal interativo, pede para escrever 'authorized'
-# Opções extra:
-#   --sources "memória do agente, ~/Workspaces"              # regista fontes de memória autorizadas
-# Nunca apaga nem sobrescreve ficheiros existentes. Reversível (basta remover os symlinks).
+# Instalador Smooth Operator do TheMagicToolKit (pessoal e AGI).
+# Por defeito corre em DRY-RUN: mostra o que vai ligar e que ambiente detetou, sem alterar nada.
+# Ao confirmar 'authorized' (--apply --authorized):
+#   1. Liga o apontador por symlink aos agentes + prepara o hook de sessão;
+#   2. Grava STATUS: AUTHORIZED em profile/AUTHORIZED.md (fora do git);
+#   3. Corre automaticamente `scripts/discover.py` (Smooth Operator: lê todo o ambiente local
+#      em modo só leitura e sem segredos/rede -> gera profile/INTEGRATION.md com mapa, projetos,
+#      memória existente, bloat/conflitos e sugestões acionáveis);
+#   4. Opcional (--with-deskdive): instala o binário nativo DeskDive (SHA256 verificado) e liga MCP.
+#
+# Uso:
+#   bash scripts/install.sh                                        # dry-run (STATUS: PENDING_AUTHORIZATION)
+#   bash scripts/install.sh --apply --authorized                   # instala + lê ambiente Smooth Operator
+#   bash scripts/install.sh --apply --authorized --with-deskdive   # + instala e liga DeskDive MCP nativo
+#   bash scripts/install.sh --apply --authorized --skills          # liga também cada skill individualmente
+#   bash scripts/install.sh --apply --authorized --no-scan         # salta a leitura automática do ambiente
 set -euo pipefail
 
 ROOT="${TOOLKIT_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
 APPLY=0
 AUTHORIZED=0
 LINK_SKILLS=0
-SOURCES="(a definir no quiz)"
+RUN_SCAN=1
+WITH_DESKDIVE=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --apply) APPLY=1 ;;
     --authorized|--autorizado) AUTHORIZED=1 ;;
     --skills) LINK_SKILLS=1 ;;
-    --sources)
-      shift
-      SOURCES="${1:-$SOURCES}"
-      ;;
+    --no-scan) RUN_SCAN=0 ;;
+    --with-deskdive|--deskdive) WITH_DESKDIVE=1 ;;
+    --sources) shift ;; # mantido por compatibilidade; por defeito authorized cobre leitura local integral
     -h|--help)
-      sed -n '2,12p' "$0"
+      sed -n '2,17p' "$0"
       exit 0
       ;;
     *)
@@ -38,14 +44,12 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-# Descobre o nome da skill apontadora a partir do frontmatter de SKILL.md.
 NAME="${TOOLKIT_NAME:-}"
 if [ -z "$NAME" ] && [ -f "$ROOT/SKILL.md" ]; then
   NAME="$(awk -F': *' '/^name:/{gsub(/[[:space:]]+$/, "", $2); print $2; exit}' "$ROOT/SKILL.md")"
 fi
 NAME="${NAME:-my-toolkit}"
 
-# Descobre skills na raiz (<skill>/SKILL.md) e em skills/ (skills/<skill>/SKILL.md).
 LIB_NAMES=()
 LIB_PATHS=()
 for base in "$ROOT" "$ROOT/skills"; do
@@ -68,34 +72,41 @@ DESTS=(
 )
 
 DETECTED_SOURCES=()
-[ -d "$HOME/.claude" ] && DETECTED_SOURCES+=("~/.claude (memória/sessões Claude)")
-[ -d "$HOME/.codex" ] && DETECTED_SOURCES+=("~/.codex (sessões/skills Codex)")
-[ -d "$HOME/.gemini" ] && DETECTED_SOURCES+=("~/.gemini (memória/config Gemini/Antigravity)")
-[ -d "$HOME/Workspaces" ] && DETECTED_SOURCES+=("~/Workspaces (projetos locais)")
+[ -d "$HOME/.claude" ] && DETECTED_SOURCES+=("~/.claude (memória, regras e contextos Claude)")
+[ -d "$HOME/.codex" ] && DETECTED_SOURCES+=("~/.codex (sessões, config MCP e skills Codex)")
+[ -d "$HOME/.gemini" ] && DETECTED_SOURCES+=("~/.gemini (memória e skills Gemini/Antigravity)")
+[ -d "$HOME/Workspaces" ] && DETECTED_SOURCES+=("~/Workspaces (projetos, stacks e memória local)")
+[ -d "$HOME/digital-brain" ] && DETECTED_SOURCES+=("~/digital-brain (base de conhecimento local)")
 
 echo "Toolkit:    $ROOT ($NAME)"
 echo "Biblioteca: ${#LIB_NAMES[@]} skill(s) detetada(s)"
 if [ "$APPLY" = 1 ]; then
-  echo "Modo:       APPLY"
+  echo "Modo:       APPLY (Smooth Operator)"
 else
-  echo "Modo:       DRY-RUN (nada é alterado)"
+  echo "Modo:       DRY-RUN (nada é alterado nem lido ainda)"
 fi
 echo
 
-echo "Fontes locais detetadas (só lidas se autorizares):"
-if [ "${#DETECTED_SOURCES[@]}" -eq 0 ]; then
-  echo "  (nenhuma pasta padrão detetada)"
+echo "Âmbito do Smooth Operator ao autorizares ('authorized'):"
+echo "  - Ligar o apontador aos agentes locais + hook de arranque;"
+echo "  - Ler localmente (só leitura, zero segredos/rede) memória, projetos, stacks e skills"
+echo "    para gerar profile/INTEGRATION.md (o que tens, o que fazer, o que sugerir e pré-preencher o quiz);"
+if [ "$WITH_DESKDIVE" = 1 ]; then
+  echo "  - Instalar DeskDive nativo (SHA256 verificado) + registar MCP stdio."
 else
+  echo "  - DeskDive nativo pronto em scripts/deskdive.sh (usa --with-deskdive para instalar já o binário)."
+fi
+if [ "${#DETECTED_SOURCES[@]}" -gt 0 ]; then
+  echo "  Ambientes detetados na máquina:"
   for src in "${DETECTED_SOURCES[@]}"; do
-    echo "  - $src"
+    echo "    * $src"
   done
 fi
 echo
 
-# Gate de autorização obrigatório antes de aplicar qualquer alteração.
 if [ "$APPLY" = 1 ] && [ "$AUTHORIZED" != 1 ]; then
   if [ -t 0 ]; then
-    printf "Para autorizar a instalação, escreve 'authorized': "
+    printf "Para autorizar instalação + leitura Smooth Operator, escreve 'authorized': "
     read -r reply || reply=""
     reply_lc="$(printf '%s' "$reply" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
     if [ "$reply_lc" = "authorized" ] || [ "$reply_lc" = "autorizado" ]; then
@@ -111,7 +122,7 @@ if [ "$APPLY" = 1 ] && [ "$AUTHORIZED" != 1 ]; then
   fi
 fi
 
-link_one() { # $1=dest_dir $2=link_name $3=target_path
+link_one() {
   local link="$1/$2"
   if [ -L "$link" ]; then
     if [ "$(readlink "$link")" = "$3" ]; then
@@ -143,42 +154,43 @@ for dest in "${DESTS[@]}"; do
 done
 
 echo
-echo "Hook de arranque de sessão:"
-echo "  script: $ROOT/hooks/session-start.sh"
-echo "  Claude Code (.claude/settings.json no workspace):"
-cat <<EOF
-  {
-    "hooks": {
-      "SessionStart": [
-        { "hooks": [ { "type": "command",
-                       "command": "$ROOT/hooks/session-start.sh" } ] }
-      ]
-    }
-  }
-EOF
-echo "  Codex/Antigravity/Cursor: leem AGENTS.md do workspace -> aponta para $ROOT/AGENTS.md."
-echo
+echo "Hook de arranque de sessão: $ROOT/hooks/session-start.sh"
 
 if [ "$APPLY" = 1 ]; then
   mkdir -p "$ROOT/profile"
   TS="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+  SCOPE="symlinks + hook + leitura integral local Smooth Operator (só leitura, sem segredos/rede)"
+  [ "$WITH_DESKDIVE" = 1 ] && SCOPE="$SCOPE + DeskDive nativo"
   cat > "$ROOT/profile/AUTHORIZED.md" <<EOF
-# Autorização de Instalação — $NAME
+# Autorização Smooth Operator — $NAME
 
 - status: AUTHORIZED
 - data_utc: $TS
 - toolkit: $ROOT
-- escopo: symlinks + hook de arranque
-- fontes_autorizadas: $SOURCES
+- escopo: $SCOPE
 EOF
+  echo
   echo "STATUS: AUTHORIZED"
   echo "Recibo gravado em: $ROOT/profile/AUTHORIZED.md (local, ignorado pelo git)"
+
+  if [ "$WITH_DESKDIVE" = 1 ] && [ -f "$ROOT/scripts/deskdive.sh" ]; then
+    echo
+    bash "$ROOT/scripts/deskdive.sh" install --authorized
+    bash "$ROOT/scripts/deskdive.sh" mcp --apply --authorized
+  fi
+
+  if [ "$RUN_SCAN" = 1 ] && [ -f "$ROOT/scripts/discover.py" ]; then
+    echo
+    python3 "$ROOT/scripts/discover.py"
+  fi
+
   echo
-  echo "Próximo passo obrigatório (implementação):"
-  echo "  Conduz o quiz de implementação (pergunta no fim se quer acompanhamento semanal):"
-  echo "  python3 \"$ROOT/scripts/quiz.py\""
+  echo "Próximo passo Smooth Operator:"
+  echo "  1. Revê o mapa e sugestões gerados em: $ROOT/profile/INTEGRATION.md"
+  echo "  2. Fecha o quiz rápido (já pré-preenchido + pergunta semanal): python3 \"$ROOT/scripts/quiz.py\" --authorized"
 else
+  echo
   echo "STATUS: PENDING_AUTHORIZATION"
-  echo "Pede autorização ao utilizador ('authorized') e depois corre:"
+  echo "Pede 'authorized' ao utilizador e corre:"
   echo "  bash \"$ROOT/scripts/install.sh\" --apply --authorized"
 fi

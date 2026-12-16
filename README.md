@@ -109,11 +109,13 @@ livro: lê o apontador, carrega 1 skill por tarefa, entrega no meu
 formato". Funciona com qualquer agente que leia ficheiros; em chats
 sem ficheiros, cola o apontador e a skill da tarefa.
 
-## Semanal e export
+## Semanal, DeskDive nativo e export
 
+- **Smooth Operator (`scripts/discover.py`):** ao confirmares `authorized` na instalação, lê automaticamente o teu ambiente local (memória dos agentes, projetos vivos vs parados, stack, bloat de skills — zero segredos/rede) e gera `profile/INTEGRATION.md` para saber logo o que sugerir e pré-preencher o quiz.
+- **DeskDive integrado nativamente (`scripts/deskdive.sh`):** runtime Rust ~16 MB de controlo desktop (<6ms capture, BYO model Gemini Live/DeepSeek/Ollama) + servidor stdio MCP com gate local `Confirm` (`bash scripts/deskdive.sh install --authorized && bash scripts/deskdive.sh mcp --apply --authorized`).
 - `python3 scripts/weekly.py` — quiz semanal de 5 minutos e relatório com prioridades
   e novidades das fontes que escolheres (tudo em `profile/`, local).
-- `python3 scripts/export.py "<tarefa>"` — gera um `.md` (regras + 1 skill) para colar
+- `python3 scripts/export.py --bootstrap` (implementar noutra IA) ou `"<tarefa>"` (regras + 1 skill) para colar
   em IAs sem acesso a ficheiros, como o ChatGPT.
 - `_shared/routing.json` guarda palavras-chave do router; skills novas em `skills/<nome>/SKILL.md`
   são descobertas sozinhas (`python3 _shared/scripts/route_skill.py "<tarefa>"`).

@@ -39,21 +39,22 @@ STARTER = (
     "No fim, autocrítica contra a checklist e entrega: resultado → evidência → o que falta → próximo passo.\n"
 )
 
-BOOTSTRAP_HEADER = """# Implementação do TheMagicToolKit nesta IA
+BOOTSTRAP_HEADER = """# Implementação Smooth Operator do TheMagicToolKit nesta IA
 
-Recebeste este pacote para **implementar o meu toolkit nesta IA**. Segue esta sequência obrigatória, sem saltar passos:
+Recebeste este pacote para **implementar o meu toolkit nesta IA**. Segue esta sequência obrigatória:
 
-1. **Passo 1 — Gate AUTHORIZED (obrigatório antes de começar):**
-   - Apresenta em 3 linhas o que vais ativar (camada 0, biblioteca de skills com 1 skill por tarefa, e quiz de implementação).
-   - Pergunta-me que memória/histórico desta IA autorizo usar para pré-preencher o quiz e pede que eu confirme respondendo **`authorized`**.
-   - **Não avances sem eu responder `authorized`.** Assim que eu responder `authorized`, imprime `STATUS: AUTHORIZED`.
-2. **Passo 2 — Quiz de implementação (sempre que implemento numa IA nova):**
-   - Pré-preenche o que já sabes de mim (apenas das fontes que autorizei + skills listadas abaixo) e mostra o resumo para eu confirmar.
-   - Faz apenas as perguntas em falta sobre: foco dos próximos 90 dias, papel específico desta IA no meu fluxo, estrangulamento atual, tom/modo de transparência (`silencioso` / `smooth` / `detalhado`) e gates de aprovação.
+1. **Passo 1 — Gate único `AUTHORIZED`:**
+   - Explica em 3 linhas que vais ativar o toolkit (1 skill por tarefa), ler toda a memória e histórico acessíveis nesta IA para saber o que já faço, o que sugerir e pré-preencher o meu perfil, e conduzir o quiz rápido.
+   - Pede-me uma única confirmação: **`authorized`**.
+   - **Não avances sem `authorized`.** Assim que eu responder `authorized`, imprime `STATUS: AUTHORIZED`.
+2. **Passo 2 — Ler tudo e sugerir (Smooth Operator):**
+   - Lê tudo o que já tens na tua memória/contexto sobre os meus projetos, stack, preferências e bloqueios.
+   - Apresenta logo uma síntese curta + diagrama Mermaid do que detetaste e do que sugeres fazer/entregar primeiro.
+3. **Passo 3 — Quiz Smooth Operator (só as lacunas + pergunta semanal):**
+   - Não perguntes o que já leste: confirma apenas o foco nº 1 dos próximos 90 dias, o maior estrangulamento atual, o papel específico desta IA e os gates de aprovação.
    - **Pergunta obrigatória no fim do quiz:** *"Queres ativar o quiz e relatório semanal (prioridades + novidades/notícias importantes com base na memória)? Se sim, em que dia da semana e com que fontes/temas?"*
-3. **Passo 3 — Gerar Perfil e Ativar:**
-   - Entrega o meu bloco `PROFILE.md` preenchido (e guarda-o na tua memória, se tiveres memória persistente) com `STATUS: AUTHORIZED` e a decisão semanal (`ativo: sim/nao`).
-   - A partir daí, aplica sempre as regras da Camada 0 abaixo, escolhendo **1 skill por tarefa**.
+4. **Passo 4 — Gravar Perfil e Operar:**
+   - Entrega e guarda na tua memória o bloco `PROFILE.md` (`STATUS: AUTHORIZED` + decisão semanal) e trabalha sempre pela Camada 0 abaixo (1 skill por tarefa; controlo desktop nativo via DeskDive quando aplicável).
 """
 
 

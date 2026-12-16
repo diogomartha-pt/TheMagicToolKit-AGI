@@ -3,10 +3,11 @@
 ```bash
 git clone https://github.com/diogomartha-pt/TheMagicToolKit-AGI.git
 cd TheMagicToolKit-AGI
-bash scripts/install.sh                        # 1. dry-run -> STATUS: PENDING_AUTHORIZATION
-bash scripts/install.sh --apply --authorized   # 2. exige 'authorized' -> STATUS: AUTHORIZED
-python3 scripts/quiz.py --authorized           # 3. quiz de implementação + pergunta se quer semanal
-sh scripts/verify.sh .                         # 4. recibo final (só leitura)
+bash scripts/install.sh                                      # 1. dry-run -> STATUS: PENDING_AUTHORIZATION
+bash scripts/install.sh --apply --authorized                 # 2. STATUS: AUTHORIZED + leitura Smooth Operator (profile/INTEGRATION.md)
+# opcional: --with-deskdive instala também o binário Rust DeskDive (SHA256 verificado) + MCP stdio
+python3 scripts/quiz.py --authorized                         # 3. quiz Smooth Operator (já pré-preenchido) + pergunta semanal
+sh scripts/verify.sh .                                       # 4. recibo final (só leitura)
 ```
 
 ## O que a instalação faz

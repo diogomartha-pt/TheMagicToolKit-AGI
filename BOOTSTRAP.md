@@ -22,33 +22,28 @@ criado pelo quiz profundo.
    para uma pasta permanente da pessoa (sugere `~/TheMagicToolKit-AGI`)
    ou usa a cópia local se já existir. Se não tens acesso a ficheiros,
    diz isso claramente e conduz o quiz em conversa na mesma.
-2. **Gate `AUTHORIZED` + instala o hook.** Corre `bash scripts/install.sh`
-   (dry-run), mostra à pessoa o que vai ligar e que fontes locais detetou,
-   e pede que responda **`authorized`** (indicando também que fontes de
-   memória autoriza). Sem `authorized`, não instales nem leias memória.
-   Assim que responder `authorized`, corre
-   `bash scripts/install.sh --apply --authorized --sources "<fontes>"`
-   (tem de imprimir `STATUS: AUTHORIZED` e gravar `profile/AUTHORIZED.md`).
-   Isto liga o apontador às pastas de skills dos agentes e regista o hook
-   de arranque de sessão (`hooks/session-start.sh`) onde suportado.
-3. **Lê o contexto existente, com permissão.** Antes do quiz, pede
-   autorização fonte a fonte para ler memória do agente, chats e
-   sessões anteriores, projetos e documentos da pessoa
-   (`_shared/CONTEXTO-MEMORIA.md`). Extrai padrões — trabalho
-   recorrente, ferramentas, critério demonstrado, foco atual —
-   para pré-preencher o quiz e direcionar as skills. Sem OK, não lês.
-4. **Analisa e integra o sistema existente.** Inventário de chats,
-   processos já formados e conhecimento adquirido; mapa visual do
-   sistema atual; duplicados/conflitos/lacunas; decisão manter/
-   adaptar/arquivar por peça, sem apagar nada sem aprovação.
-   Entrega o relatório de integração antes de propor skills novas.
-5. **Faz logo o quiz (sempre que implementas numa IA) + pergunta semanal.**
-   Sem esperar por outra tarefa: conduz `quiz/QUIZ.md` em conversa
-   (ou `python3 scripts/quiz.py --authorized`), em blocos, pré-preenchendo
-   o que já sabes das fontes autorizadas e perguntando só as lacunas.
-   **No fim do quiz, pergunta sempre** se a pessoa quer ativar o quiz e
-   relatório semanal (`sim/não`; se `sim`, em que dia e com que fontes/temas)
-   e regista em `profile/semanal.md` e `profile/fontes.md`.
+2. **Gate único `AUTHORIZED` → instalar + ler TUDO (Smooth Operator).**
+   Corre `bash scripts/install.sh` (dry-run), mostra o que vai ligar e
+   pede à pessoa uma única confirmação: **`authorized`**. Sem `authorized`,
+   não instales nem leias nada. Assim que responder `authorized`, corre
+   `bash scripts/install.sh --apply --authorized` (ou `--with-deskdive`
+   se quiser instalar já o controlo desktop Rust **DeskDive** + MCP stdio).
+   Isto imprime `STATUS: AUTHORIZED`, liga o apontador/hook e executa
+   automaticamente **`python3 scripts/discover.py`**, que lê todo o
+   ambiente local (memória dos agentes, projetos ativos vs parados, stack,
+   sessões, skills/bloat e DeskDive, sem tocar em segredos) e gera
+   `profile/INTEGRATION.md`.
+3. **Apresenta logo o mapa e sugestões Smooth Operator.** Lê
+   `profile/INTEGRATION.md` e mostra à pessoa o mapa visual (Mermaid) do
+   que ela já usa, o que está ativo, que conflitos/bloat limpar (sem apagar
+   nada sem OK) e o que sugeres entregar/fazer primeiro.
+4. **Quiz Smooth Operator (só as lacunas + pergunta semanal).** Como já
+   leste o ambiente, não faças 23 perguntas do zero: conduz
+   `python3 scripts/quiz.py --authorized` (ou `quiz/QUIZ.md` em conversa)
+   perguntando apenas as decisões humanas em falta, se quer ativar o
+   **DeskDive** (`scripts/deskdive.sh`) e, **no fim do quiz, pergunta
+   sempre** se quer ativar o quiz e relatório semanal (`sim/não`; se `sim`,
+   dia e fontes/temas -> `profile/semanal.md` e `profile/fontes.md`).
 6. **Gera o perfil.** Escreve `profile/PROFILE.md` a partir das
    respostas. O perfil é local e privado; nunca o publiques nem o
    commites.

@@ -12,13 +12,12 @@ Podes correr `python3 scripts/quiz.py` no terminal (ou `--rapido` quando
 a biblioteca de skills já está criada e só estás a implementar noutra IA)
 ou conduzir este quiz em conversa.
 
-## 0. Autorização deste ambiente (`STATUS: AUTHORIZED`)
+## 0. Autorização única Smooth Operator (`STATUS: AUTHORIZED`)
 
-0a. Confirmas a autorização para ativar o toolkit nesta IA/ambiente?
-    (tem de responder `authorized` / `autorizado` antes de gravar perfil ou instalar)
-0b. Que fontes de memória/contexto autorizas esta IA a ler para pré-preencher?
-    (memória do agente, chats anteriores, projetos locais — ou `nenhuma`;
-    permissão por fonte, nunca implícita)
+0. Confirmas **`authorized`** para ativar o toolkit e autorizar a leitura
+   local integral (`scripts/discover.py`: memória, projetos ativos, stack,
+   sessões, bloat de skills e estado do DeskDive — só leitura, zero segredos,
+   zero rede) para pré-preencher o teu perfil e sugerir otimizações?
 
 ## 1. Quem és e o que fazes
 

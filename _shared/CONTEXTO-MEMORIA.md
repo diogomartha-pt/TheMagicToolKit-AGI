@@ -1,78 +1,51 @@
-# Contexto e memória — aprender com o que já existe
+# Contexto e memória — Smooth Operator (ler tudo após `AUTHORIZED`)
 
-O quiz não começa do zero. Antes de perguntar, a IA pode — **com
-permissão explícita da pessoa, fonte a fonte** — ler o contexto que
-já existe no ambiente dela para perceber como ela trabalha e
-direcionar as skills certas. O objetivo é contexto para ajudar
-melhor, não vigilância nem cópia de arquivos.
+Quando alguém instala o toolkit e confirma **`authorized`**, o objetivo é
+**Smooth Operator**: a IA lê logo todo o contexto local disponível para
+saber quem é a pessoa, o que já está montado, o que limpar, o que sugerir
+e o que entregar — sem obrigar a pessoa a listar pastas nem a responder
+a um interrogatório em branco.
 
-## Fontes possíveis (só as autorizadas)
+## O que um único `authorized` autoriza (só leitura e 100% local)
 
-- Memória do agente: ficheiros de memória, perfil, regras e
-  preferências que a ferramenta já guarda.
-- Chats e sessões anteriores acessíveis no ambiente: temas
-  recorrentes, entregas pedidas, correções que a pessoa fez.
-- Projetos e repositórios locais: stack, estrutura, o que está ativo,
-  o que está abandonado, padrões de código e de entrega.
-- Documentos e notas da pessoa: processos escritos, templates,
-  propostas, conteúdo publicado.
-- Skills e prompts dispersos que ela já tenha: matéria-prima para
-  fundir nas skills nucleares, sem duplicar.
+Ao correr `bash scripts/install.sh --apply --authorized`, o motor
+`scripts/discover.py` lê automaticamente:
 
-## Protocolo
+- **Memória e regras dos agentes:** `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`,
+  pastas de memória local e bases de conhecimento (ex.: `Workspaces/memory`,
+  `digital-brain`).
+- **Projetos e repositórios locais:** stack real, última atividade git
+  (projetos vivos vs parados) e apontadores em falta.
+- **Sessões e histórico recente:** temas e contextos ativos para perceber
+  trabalho recorrente e ferramentas usadas.
+- **Skills, MCPs e ferramentas nativas:** skills ligadas vs cópias sombra
+  vs bloat de centenas de skills, CLIs disponíveis e estado nativo do
+  **DeskDive** (`scripts/deskdive.sh` — controlo desktop Rust + stdio MCP).
 
-1. **Pedir permissão por fonte.** "Posso ler a tua memória do agente
-   e os projetos desta pasta para pré-preencher o quiz?" Sem OK, não lê.
-2. **Ler para padrões, não para copiar.** Extrair: tipos de trabalho
-   recorrentes, ferramentas, critério de qualidade demonstrado,
-   correções repetidas, foco atual, projetos vivos. Resumir em
-   conclusões; não colar conversas nem documentos inteiros no perfil.
-3. **Pré-preencher e confirmar.** O quiz apresenta o que já percebeu
-   ("parece que fazes sobretudo X para Y, certo?") e a pessoa corrige.
-   Contexto lido é hipótese; a pessoa é a fonte de verdade.
-4. **Direcionar skills e processos.** O contexto decide que skills
-   nucleares propor, que processos formalizar primeiro e que
-   vigilância o observer deve fazer.
-5. **Atualizar com o trabalho.** Cada sessão pode propor atualizações
-   ao perfil a partir do que foi feito e corrigido — sempre como
-   proposta aprovada, nunca reescrita silenciosa da memória.
+## Protocolo Smooth Operator
 
-## Limites duros
+1. **Dry-run + `authorized` único.** `bash scripts/install.sh` mostra o que
+   vai ligar e o âmbito da leitura local. A pessoa responde `authorized`
+   uma vez (ou usa `--no-scan` se não quiser leitura automática).
+2. **Ler tudo → Mapa e Relatório de Integração (`profile/INTEGRATION.md`).**
+   Extrair projetos vivos, stack, memória existente, duplicados/bloat e
+   oportunidades imediatas (com decisão proposta: manter / adaptar / arquivar,
+   sem nunca apagar nada sozinho).
+3. **Saber o que sugerir e pré-preencher o quiz (`scripts/quiz.py`).**
+   A IA apresenta o resumo já lido ("detetei estes projetos ativos, esta
+   stack e estas otimizações") e faz **apenas as perguntas humanas em falta**
+   (objetivo a 90 dias, estrangulamento, gates desta IA, ativação opcional do
+   DeskDive e **se quer fazer o quiz + relatório semanal**).
+4. **Atualizar continuamente.** Cada sessão e cada check-in semanal propõem
+   melhorias ao perfil e às skills com aprovação explícita.
 
-- Sem permissão, sem leitura. Permissão para uma fonte não cobre outra.
-- Segredos, credenciais e dados de clientes nunca entram no perfil
-  nem nas skills; projetos/clientes segregados entre si.
-- Nada do contexto lido sai da máquina da pessoa nem é publicado.
-- Memória antiga pode estar errada ou desatualizada: confirmar antes
-  de agir, e registar correções em vez de repetir o erro.
-- A pessoa pode pedir para esquecer: apagar do perfil e das skills o
-  que ela mandar, e confirmar a remoção.
+## Limites duros de segurança e privacidade
 
-## Integrar o sistema que a pessoa já tem
-
-Instalar o toolkit não é substituir o sistema da pessoa — é integrá-lo.
-Antes de propor skills novas, a IA faz uma **análise de integração**
-do que já existe, com permissão:
-
-1. **Inventário** — chats e sessões, processos já formados (mesmo que
-   informais), conhecimento adquirido guardado, skills/prompts
-   dispersos, templates, automações e projetos ativos.
-2. **Mapa do sistema atual** — diagrama do que existe e como se liga:
-   entradas, processos, ferramentas, saídas, onde o trabalho bloqueia.
-3. **Padrões e conhecimento** — o que a pessoa já sabe e repete com
-   sucesso vira skill ou playbook; correções recorrentes viram regra;
-   decisões antigas ficam registadas com o porquê.
-4. **Duplicados, conflitos e lacunas** — processos repetidos fundem-se
-   num dono único; regras contraditórias apresentam-se à pessoa para
-   decidir; lacunas viram candidatas a skill nova ou a descoberta
-   externa auditada.
-5. **Decisão por peça: manter, adaptar ou arquivar.** Nada é apagado
-   nem substituído sem aprovação; arquivo é reversível.
-6. **Plano de integração** — ordem de migração sem partir o trabalho
-   em curso: primeiro o apontador e o hook, depois as skills donas
-   dos processos mais usados, por fim o observer a vigiar o conjunto.
-
-O relatório de integração é a primeira entrega: mapa visual do sistema
-atual, padrões encontrados, decisões propostas e plano. Só depois o
-quiz confirma o que a análise não conseguiu saber — a pessoa responde
-ao que falta, não ao que já está no rasto do trabalho dela.
+- Sem `authorized`, zero escrita e zero leitura (`STATUS: UNAUTHORIZED`).
+- **Segredos intocáveis:** `.env*`, `*.pem`, `*.key`, `*secret*`, `*token*`,
+  `*credential*`, chaves SSH e cookies são ignorados na origem; emails,
+  telefones e chaves são redigidos antes de gravar.
+- **100% local:** `profile/INTEGRATION.md`, `profile/discovery.json` e
+  `profile/PROFILE.md` ficam no `.gitignore` e nunca saem da máquina.
+- Contexto lido é hipótese confirmada pela pessoa; pedir "esquece X" remove
+  X do perfil e confirma a remoção.

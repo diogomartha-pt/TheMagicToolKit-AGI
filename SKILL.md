@@ -20,16 +20,22 @@ Not more agents — one capable agent. Capability comes from the input:
 this toolkit, the person's profile, and the right skill per task.
 
 0. If the person sent you this repository link, they want it set up —
-   that is the request. Welcome it, then follow `BOOTSTRAP.md`:
-   run `bash scripts/install.sh` (dry-run), ask the person to reply
-   **`authorized`** (and specify which memory/context sources you may
-   read), then run `bash scripts/install.sh --apply --authorized`
-   (must return `STATUS: AUTHORIZED`), pre-fill the quiz from
-   authorized sources, ask only the gaps, ask at the end of the quiz
-   whether they want the weekly check-in/report (`profile/semanal.md`),
-   and install the session hook where supported. In a web chat without
-   filesystem access, require `authorized`, run the quiz + weekly
-   question in conversation, and hand them their profile to save.
+   that is the request. Welcome it, then follow `BOOTSTRAP.md` (Smooth
+   Operator): run `bash scripts/install.sh` (dry-run), ask for a single
+   **`authorized`** confirmation, then run
+   `bash scripts/install.sh --apply --authorized` (returns
+   `STATUS: AUTHORIZED` and automatically runs `scripts/discover.py` to
+   read local agent memories, active projects, stacks, skill bloat and
+   native **DeskDive** status into `profile/INTEGRATION.md` without
+   touching secrets). Present the discovered map and actionable
+   suggestions immediately, ask only the remaining human decisions in
+   `scripts/quiz.py --authorized` (including optional native DeskDive
+   activation via `scripts/deskdive.sh` and the mandatory end-of-quiz
+   question on whether to enable the weekly check-in/report), and
+   install the session hook where supported. In a web chat without
+   filesystem access, require `authorized`, read all available chat
+   memory to pre-fill and suggest, run the gap quiz + weekly question,
+   and hand them their profile to save.
 1. Read `AGENTS.md`, `_shared/REGRAS.md` and
    `_shared/CONTRATO-OUTPUT.md`.
 2. If `profile/PROFILE.md` does not exist, run the deep quiz in
