@@ -78,3 +78,25 @@ criado pelo quiz profundo.
 - Se alguma ferramenta não suportar hook, diz qual é o equivalente
   (AGENTS.md do workspace, rules do projeto, ou apontador colado)
   em vez de fingires que ficou automático.
+
+## Passo final — otimização e verificação do setup
+
+A instalação só termina depois desta passagem. Nada de "está
+instalado, confia": verifica-se e mostra-se o recibo.
+
+1. **Corre a verificação** (só leitura, não altera nada):
+   `sh scripts/verify.sh .` — confirma ficheiros nucleares, perfil
+   gerado, zero `SKILL.md` duplicados exactos, zero symlinks
+   partidos, zero ficheiros de segredos no toolkit e `profile/`
+   fora do git.
+2. **Otimiza o que sobra:** skills duplicadas ou sobrepostas são
+   fundidas ou arquivadas (nunca apagadas sem OK), uma fonte única
+   de verdade ligada por symlink, carga por tarefa = regras + 1
+   skill. Se algo está a mais, propõe o corte com o porquê.
+3. **Segurança:** permissões mínimas, scripts legíveis e sem rede
+   escondida, dados pessoais só na máquina, nada de credenciais em
+   ficheiros do toolkit.
+4. **Recibo final à pessoa:** o que ficou instalado, onde, o que a
+   verificação deu (OK/avisos), o que foi otimizado e o que ficou
+   por decidir. Só com zero avisos — ou avisos aceites pela pessoa
+   — é que se diz "pronto".
