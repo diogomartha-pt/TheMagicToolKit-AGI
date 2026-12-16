@@ -22,18 +22,23 @@ criado pelo quiz profundo.
    (`_shared/CONTEXTO-MEMORIA.md`). Extrai padrões — trabalho
    recorrente, ferramentas, critério demonstrado, foco atual —
    para pré-preencher o quiz e direcionar as skills. Sem OK, não lês.
-4. **Faz logo o quiz.** Sem esperar por outra tarefa: conduz
+4. **Analisa e integra o sistema existente.** Inventário de chats,
+   processos já formados e conhecimento adquirido; mapa visual do
+   sistema atual; duplicados/conflitos/lacunas; decisão manter/
+   adaptar/arquivar por peça, sem apagar nada sem aprovação.
+   Entrega o relatório de integração antes de propor skills novas.
+5. **Faz logo o quiz.** Sem esperar por outra tarefa: conduz
    `quiz/QUIZ.md` em conversa, em blocos, com perguntas de
    aprofundamento quando a resposta for vaga. Não é um formulário
    para despachar — é onde aprendes o trabalho, o foco, o critério
    e os gates da pessoa.
-5. **Gera o perfil.** Escreve `profile/PROFILE.md` a partir das
+6. **Gera o perfil.** Escreve `profile/PROFILE.md` a partir das
    respostas. O perfil é local e privado; nunca o publiques nem o
    commites.
-6. **Propõe as skills nucleares.** A partir do perfil, propõe 5–11
+7. **Propõe as skills nucleares.** A partir do perfil, propõe 5–11
    skills com workflow, checklist e teste de validação, para a pessoa
    aprovar antes de criar. Nunca 100 skills; uma dona por capacidade.
-7. **Confirma o arranque.** Explica em 3 linhas o que ficou ativo:
+8. **Confirma o arranque.** Explica em 3 linhas o que ficou ativo:
    hook em cada sessão, 1 skill por tarefa, diagrama por defeito,
    autocrítica dupla, observer a propor melhorias com aprovação.
    Testa: na sessão seguinte, o hook deve carregar o perfil sozinho.
