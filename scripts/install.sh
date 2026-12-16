@@ -156,7 +156,92 @@ done
 echo
 echo "Hook de arranque de sessão: $ROOT/hooks/session-start.sh"
 
+wire_global_agents() {
+  python3 - "$ROOT" "$NAME" <<'PY'
+import datetime, json, pathlib, re, shutil, sys
+
+root = pathlib.Path(sys.argv[1]).resolve()
+name = sys.argv[2]
+home = pathlib.Path.home()
+stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+bkp_dir = home / ".toolkit-archive" / f"global-hooks-{stamp}"
+
+BEGIN = "<!-- BEGIN TheMagicToolKit Smooth Operator -->"
+END = "<!-- END TheMagicToolKit Smooth Operator -->"
+BLOCK = f"""{BEGIN}
+## Smooth Operator — Orquestrador Global Ativo (`{name}`)
+- Fonte única (SSOT): `{root}`
+- Em cada conversa/tarefa: carregar `{root}/AGENTS.md`, `{root}/_shared/REGRAS.md`, `{root}/_shared/CONTRATO-OUTPUT.md`, `{root}/_shared/SMOOTH-OPERATOR.md` e (se existir) `{root}/profile/PROFILE.md`.
+- Escolher **exatamente 1 skill por tarefa** via `python3 "{root}/_shared/scripts/route_skill.py" "<tarefa>"` (nunca carregar a biblioteca toda).
+- Se `{root}/profile/PROFILE.md` ainda não existir neste ambiente, conduzir o quiz Smooth Operator (`{root}/BOOTSTRAP.md` / `python3 "{root}/scripts/quiz.py" --authorized`), incluindo a pergunta de acompanhamento semanal.
+{END}
+"""
+
+def backup_once(path: pathlib.Path):
+    if path.is_file():
+        bkp_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, bkp_dir / (path.parent.name + "_" + path.name))
+
+def upsert_md(path: pathlib.Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    old = path.read_text(encoding="utf-8") if path.is_file() else ""
+    pattern = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END) + r"\n?", re.S)
+    if pattern.search(old):
+        new = pattern.sub(BLOCK, old)
+    else:
+        sep = "\n\n" if old and not old.endswith("\n\n") else ("" if not old else "\n")
+        new = old.rstrip() + ("\n\n" if old.strip() else "") + BLOCK
+    if new != old:
+        backup_once(path)
+        path.write_text(new, encoding="utf-8")
+    print(f"  OK   entrypoint global ativo: {path}")
+
+# 1. Global Markdown entrypoints (loaded in EVERY chat of Claude Code, Codex, and Gemini/Antigravity)
+upsert_md(home / ".claude/CLAUDE.md")
+upsert_md(home / ".codex/AGENTS.md")
+if (home / ".gemini").exists():
+    upsert_md(home / ".gemini/GEMINI.md")
+
+# 2. Claude Code global SessionStart hook in ~/.claude/settings.json
+settings_p = home / ".claude/settings.json"
+settings_p.parent.mkdir(parents=True, exist_ok=True)
+try:
+    cfg = json.loads(settings_p.read_text(encoding="utf-8")) if settings_p.is_file() else {}
+except Exception:
+    cfg = {}
+hook_cmd = str(root / "hooks/session-start.sh")
+hooks = cfg.setdefault("hooks", {})
+sess_list = hooks.setdefault("SessionStart", [])
+already = any(
+    isinstance(item, dict) and any(
+        isinstance(h, dict) and h.get("command") == hook_cmd
+        for h in item.get("hooks", [])
+    )
+    for item in sess_list
+)
+if not already:
+    # Remove stale session-start.sh entries pointing to old toolkit paths, keep all other hooks intact
+    cleaned = []
+    for item in sess_list:
+        if isinstance(item, dict) and "hooks" in item:
+            rem = [h for h in item["hooks"] if not (isinstance(h, dict) and str(h.get("command", "")).endswith("hooks/session-start.sh"))]
+            if rem:
+                item["hooks"] = rem
+                cleaned.append(item)
+        else:
+            cleaned.append(item)
+    cleaned.append({"hooks": [{"type": "command", "command": hook_cmd}]})
+    hooks["SessionStart"] = cleaned
+    backup_once(settings_p)
+    settings_p.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+print(f"  OK   hook SessionStart ativo: {settings_p} -> {hook_cmd}")
+PY
+}
+
 if [ "$APPLY" = 1 ]; then
+  echo
+  echo "== Ativação Global em Todos os Chats Locais =="
+  wire_global_agents
   mkdir -p "$ROOT/profile"
   TS="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
   SCOPE="symlinks + hook + leitura integral local Smooth Operator (só leitura, sem segredos/rede)"

@@ -15,6 +15,25 @@ done
 
 if [ -f "$ROOT/profile/AUTHORIZED.md" ] && grep -q "status: AUTHORIZED" "$ROOT/profile/AUTHORIZED.md" 2>/dev/null; then
   say_ok "instalação autorizada (STATUS: AUTHORIZED)"
+  for gf in "$HOME/.claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"; do
+    if [ -f "$gf" ] && grep -q "TheMagicToolKit Smooth Operator" "$gf" 2>/dev/null; then
+      say_ok "orquestrador global ativo em $gf"
+    else
+      say_warn "falta bloco global em $gf (corre install.sh --apply --authorized)"
+    fi
+  done
+  if [ -d "$HOME/.gemini" ]; then
+    if [ -f "$HOME/.gemini/GEMINI.md" ] && grep -q "TheMagicToolKit Smooth Operator" "$HOME/.gemini/GEMINI.md" 2>/dev/null; then
+      say_ok "orquestrador global ativo em $HOME/.gemini/GEMINI.md"
+    else
+      say_warn "falta bloco global em ~/.gemini/GEMINI.md"
+    fi
+  fi
+  if [ -f "$HOME/.claude/settings.json" ] && grep -q "hooks/session-start.sh" "$HOME/.claude/settings.json" 2>/dev/null; then
+    say_ok "hook global SessionStart ativo em ~/.claude/settings.json"
+  else
+    say_warn "falta hook SessionStart em ~/.claude/settings.json"
+  fi
 else
   say_warn "sem autorização registada ainda (corre install.sh --apply --authorized)"
 fi
