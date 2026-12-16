@@ -48,6 +48,8 @@ perfil e proponha as tuas skills nucleares.
 22. Preferes velocidade ou perfeição? Em que tarefas muda a resposta?
 23. Que formato de entrega queres sempre? (resultado primeiro? tabelas?)
 24. Que tom é o teu: direto, formal, humor, técnico? Em que língua?
+24b. Transparência (Smooth Operator, opcional): silencioso, smooth
+    (uma linha de lógica + diagrama) ou detalhado? Podes mudar quando quiseres.
 
 ## 6. Risco, gates e autonomia
 

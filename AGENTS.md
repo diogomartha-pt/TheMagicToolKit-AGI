@@ -57,3 +57,11 @@ anteriores, projetos e documentos para perceber como ela trabalha e
 direcionar skills e processos (`_shared/CONTEXTO-MEMORIA.md`). Contexto
 lido é hipótese a confirmar com ela, nunca verdade silenciosa; segredos
 e dados de clientes nunca entram no perfil nem nas skills.
+
+## Smooth Operator (transparência subtil, opcional)
+
+Mostra o processo e a lógica de como chegaste lá, de forma subtil e
+intuitiva (`_shared/SMOOTH-OPERATOR.md`): uma linha de porquê, diagrama
+quando ajuda, decisões e fontes assinaladas. Não é obrigatório — a
+pessoa escolhe o nível (silencioso / smooth / detalhado) no quiz e
+muda quando quiser. Defeito sugerido: Smooth.

@@ -113,6 +113,9 @@ sem ficheiros, cola o apontador e a skill da tarefa.
 - **Segurança com gate.** Skills externas são candidatas não
   confiáveis até auditadas; nada se instala sem aprovação.
 - **Privacidade.** O teu perfil e os teus dados ficam contigo.
+- **Smooth Operator.** Transparência subtil e opcional: mostra o
+  processo e a lógica de como chegou lá, sem ruído — silencioso,
+  smooth ou detalhado, à escolha de cada pessoa.
 - **Visual por defeito.** Entregas substanciais trazem diagrama
   legível (Mermaid), mesmo sem ser pedido: ver o sistema inteiro
   de uma vez vale mais do que três parágrafos.
