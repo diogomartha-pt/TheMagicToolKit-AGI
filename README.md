@@ -105,6 +105,15 @@ livro: lê o apontador, carrega 1 skill por tarefa, entrega no meu
 formato". Funciona com qualquer agente que leia ficheiros; em chats
 sem ficheiros, cola o apontador e a skill da tarefa.
 
+## Semanal e export
+
+- `python3 scripts/weekly.py` — quiz semanal de 5 minutos e relatório com prioridades
+  e novidades das fontes que escolheres (tudo em `profile/`, local).
+- `python3 scripts/export.py "<tarefa>"` — gera um `.md` (regras + 1 skill) para colar
+  em IAs sem acesso a ficheiros, como o ChatGPT.
+- `_shared/routing.json` guarda palavras-chave do router; skills novas em `skills/<nome>/SKILL.md`
+  são descobertas sozinhas (`python3 _shared/scripts/route_skill.py "<tarefa>"`).
+
 ## Princípios
 
 - **Um agente capaz > muitos agentes.** O diferenciador é o input.

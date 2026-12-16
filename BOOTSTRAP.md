@@ -54,6 +54,13 @@ criado pelo quiz profundo.
    autocrítica dupla, observer a propor melhorias com aprovação.
    Testa: na sessão seguinte, o hook deve carregar o perfil sozinho.
 
+9. **Semanal e export.** Explica que `python3 scripts/weekly.py quiz` e
+   `report` mantêm o perfil vivo (check-in de 5 minutos, relatório com
+   prioridades e novidades das fontes que a pessoa escolher — ver
+   `_shared/QUIZ-SEMANAL.md` e `_shared/RELATORIO-SEMANAL.md`), e que
+   `python3 scripts/export.py "<tarefa>"` gera um `.md` para colar em IAs
+   sem acesso a ficheiros. Sugere agendar o check-in semanal.
+
 ## Fácil e confiável, por desenho
 
 - **Memória primeiro.** Se já conheces a pessoa (memória, chats
