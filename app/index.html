@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheMagicToolKit · Smooth Operator</title>
+<style>
+:root{--bg:#0b1020;--card:#141a30;--tx:#e8ecf8;--mut:#93a0c2;--ac:#37d67a;--bd:#26304f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:20px}
+main{max-width:880px;margin:auto}h1{font-size:24px;margin:4px 0}.mut{color:var(--mut);font-size:13px}
+.tag{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:12px;margin-right:6px}
+button{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+button.on{background:var(--ac);color:#06210f;border-color:var(--ac);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.mod{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.mod:last-child{border:0}.mod b{font-size:14px}.mod p{margin:2px 0;color:var(--mut);font-size:13px}
+.kpi{font-size:30px;font-weight:700}.bar{height:12px;background:#26304f;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+code{background:#0b1020;border:1px solid var(--bd);border-radius:6px;padding:1px 6px;font-size:13px}
+a{color:var(--ac)}
+</style></head><body><main>
+<span class="tag">open source · MIT</span><span class="tag" id="presetTag">modo: full</span><span class="tag">0 dependências</span>
+<h1>🪄 TheMagicToolKit · Smooth Operator</h1>
+<p class="mut">Não precisas de mais agentes. Precisas de um agente capaz. Escolhe só o Skill Finder ou liga módulos à medida — ninguém leva um pacote pesado sem querer.</p>
+<p><button data-p="lite">Só Skill Finder (Lite)</button>
+<button data-p="custom">À medida (Custom)</button>
+<button data-p="full" class="on">Completo (Full)</button></p>
+<div class="grid">
+<section class="card"><div class="mut">Módulos ativos</div><div class="kpi" id="kpi">7/7</div>
+<div class="bar"><i id="bar" style="width:100%"></i></div>
+<p class="mut">Carga por tarefa: regras + 1 skill. Contexto poupado na casa dos 80–97% face à biblioteca bruta.</p></section>
+<section class="card"><div class="mut">Como começar</div>
+<p>Cola o link do repo à tua IA — só o link já é o pedido. Ela lê o que já sabe de ti, pergunta só o que falta e instala-se como hook onde a ferramenta permite.</p>
+<p><code>github.com/diogomartha-pt/TheMagicToolKit-AGI</code></p>
+<p class="mut">Local, com a app completa ligada aos scripts: <code>python3 scripts/app.py</code></p></section>
+</div>
+<section class="card" style="margin-top:14px"><div class="mut">Módulos opt-in</div><div id="mods"></div></section>
+<p class="mut" style="margin-top:14px">Instalação termina sempre com otimização e verificação: nada duplicado, nada a mais, seguro — recibo mostrado. Aviso não é falha.</p>
+</main><script>
+const M=[["skill_finder","1. Skill Finder (core)","Router leve: carrega só 1 skill por tarefa.",1],
+["personalizacao","2. Personalização profunda","Memória e contexto lidos com permissão; quiz só nas lacunas."],
+["deskdive","3. DeskDive & MCPs","Apontador desktop/MCP com confirmação humana."],
+["oportunidades","4. Procura de oportunidades","Lacunas, sugestões e próximos passos."],
+["rotinas","5. Notificações & rotinas","Lembretes e relatórios periódicos."],
+["checks","6. Code checks & qualidade","Lint, scan de segredos e verificação do setup."],
+["rust","7. Otimização Rust & stdlib","Zero dependências externas; poda de contexto 80–100%."]];
+let on=Object.fromEntries(M.map(m=>[m[0],true])),preset="full";
+const $=id=>document.getElementById(id);
+function render(){
+ $("mods").innerHTML=M.map(m=>`<div class="mod"><div><b>${m[1]}</b><p>${m[2]}</p></div>
+ <button ${m[3]?"disabled":""} onclick="tog('${m[0]}')" class="${on[m[0]]?"on":""}">${on[m[0]]?"ON":"OFF"}</button></div>`).join("");
+ const n=Object.values(on).filter(Boolean).length;
+ $("kpi").textContent=n+"/7";$("bar").style.width=(n/7*100)+"%";
+ $("presetTag").textContent="modo: "+preset;
+ document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p===preset));
+}
+function tog(k){on[k]=!on[k];preset=M.every(m=>on[m[0]])?"full":(M.slice(1).every(m=>!on[m[0]])?"lite":"custom");render()}
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{
+ preset=b.dataset.p;
+ if(preset==="lite")M.forEach(m=>on[m[0]]=m[0]==="skill_finder");
+ if(preset==="full")M.forEach(m=>on[m[0]]=true);
+ render()});
+render();
+</script></body></html>
