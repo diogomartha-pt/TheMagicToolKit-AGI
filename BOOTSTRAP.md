@@ -22,11 +22,15 @@ criado pelo quiz profundo.
    para uma pasta permanente da pessoa (sugere `~/TheMagicToolKit-AGI`)
    ou usa a cópia local se já existir. Se não tens acesso a ficheiros,
    diz isso claramente e conduz o quiz em conversa na mesma.
-2. **Instala o hook.** Corre `bash scripts/install.sh` (dry-run),
-   mostra à pessoa o que vai ligar e, com o OK dela,
-   `bash scripts/install.sh --apply`. Isto liga o apontador às pastas
-   de skills dos agentes e regista o hook de arranque de sessão
-   (`hooks/session-start.sh`) onde a ferramenta o suporta.
+2. **Gate `AUTHORIZED` + instala o hook.** Corre `bash scripts/install.sh`
+   (dry-run), mostra à pessoa o que vai ligar e que fontes locais detetou,
+   e pede que responda **`authorized`** (indicando também que fontes de
+   memória autoriza). Sem `authorized`, não instales nem leias memória.
+   Assim que responder `authorized`, corre
+   `bash scripts/install.sh --apply --authorized --sources "<fontes>"`
+   (tem de imprimir `STATUS: AUTHORIZED` e gravar `profile/AUTHORIZED.md`).
+   Isto liga o apontador às pastas de skills dos agentes e regista o hook
+   de arranque de sessão (`hooks/session-start.sh`) onde suportado.
 3. **Lê o contexto existente, com permissão.** Antes do quiz, pede
    autorização fonte a fonte para ler memória do agente, chats e
    sessões anteriores, projetos e documentos da pessoa
@@ -38,11 +42,13 @@ criado pelo quiz profundo.
    sistema atual; duplicados/conflitos/lacunas; decisão manter/
    adaptar/arquivar por peça, sem apagar nada sem aprovação.
    Entrega o relatório de integração antes de propor skills novas.
-5. **Faz logo o quiz.** Sem esperar por outra tarefa: conduz
-   `quiz/QUIZ.md` em conversa, em blocos, com perguntas de
-   aprofundamento quando a resposta for vaga. Não é um formulário
-   para despachar — é onde aprendes o trabalho, o foco, o critério
-   e os gates da pessoa.
+5. **Faz logo o quiz (sempre que implementas numa IA) + pergunta semanal.**
+   Sem esperar por outra tarefa: conduz `quiz/QUIZ.md` em conversa
+   (ou `python3 scripts/quiz.py --authorized`), em blocos, pré-preenchendo
+   o que já sabes das fontes autorizadas e perguntando só as lacunas.
+   **No fim do quiz, pergunta sempre** se a pessoa quer ativar o quiz e
+   relatório semanal (`sim/não`; se `sim`, em que dia e com que fontes/temas)
+   e regista em `profile/semanal.md` e `profile/fontes.md`.
 6. **Gera o perfil.** Escreve `profile/PROFILE.md` a partir das
    respostas. O perfil é local e privado; nunca o publiques nem o
    commites.

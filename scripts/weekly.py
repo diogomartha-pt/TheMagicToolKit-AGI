@@ -3,6 +3,9 @@
 
   python3 scripts/weekly.py              # estado da semana
   python3 scripts/weekly.py init         # cria profile/ (nunca sobrescreve)
+  python3 scripts/weekly.py optin [--dia segunda]   # liga o check-in semanal (pergunta no quiz)
+  python3 scripts/weekly.py optout       # desliga-o
+  python3 scripts/weekly.py lembrete     # imprime lembrete só se ligado e quiz da semana por fazer (usado pelo hook)
   python3 scripts/weekly.py quiz [-i]    # cria o quiz da semana (-i responde no terminal)
   python3 scripts/weekly.py report       # gera o relatório da semana a partir do quiz
 
@@ -28,17 +31,6 @@ QUESTIONS = [
     "Que correção repetiste à IA? (vira regra)",
     "Que notícias/temas queres acompanhar esta semana?",
 ]
-PROFILE_MD = """# Perfil
-- Nome:
-- Língua:
-- Modo de output: smooth   <!-- silencioso | smooth | detalhado -->
-- Projetos ativos:
-- Foco atual:
-
-## Fontes de memória autorizadas
-<!-- Uma por linha. Sem linha = a IA não lê. Permissão numa fonte não cobre outra. -->
-(nenhuma)
-"""
 FONTES_MD = """# Fontes de novidades
 <!-- Sites, feeds, newsletters ou temas que queres acompanhar. Uma por linha.
      Sem linhas, o relatório não procura novidades. -->
@@ -59,10 +51,10 @@ def write_new(path, text):
 
 
 def init():
-    made = [write_new(PROFILE / "PROFILE.md", PROFILE_MD), write_new(PROFILE / "fontes.md", FONTES_MD)]
+    made = [write_new(PROFILE / "fontes.md", FONTES_MD)]
     (PROFILE / "quiz").mkdir(parents=True, exist_ok=True)
     (PROFILE / "relatorios").mkdir(parents=True, exist_ok=True)
-    print("profile/ pronto (%d ficheiro(s) novo(s)). Preenche PROFILE.md e fontes.md." % sum(made))
+    print("profile/ pronto (%d ficheiro(s) novo(s)). Perfil: python3 scripts/quiz.py. Novidades: edita fontes.md." % sum(made))
 
 
 def quiz(interactive):
@@ -133,9 +125,58 @@ def report():
     print("Relatório criado: %s" % out)
 
 
+DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+
+
+def read_semanal():
+    p = PROFILE / "semanal.md"
+    cfg = {"ativo": "nao", "dia": "segunda"}
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                cfg[k.strip().lower()] = v.strip().lower()
+    return cfg
+
+
+def write_semanal(ativo, dia):
+    PROFILE.mkdir(parents=True, exist_ok=True)
+    (PROFILE / "semanal.md").write_text("ativo: %s\ndia: %s\n" % (ativo, dia), encoding="utf-8")
+
+
+def optin(dia):
+    dia = (dia or "segunda").lower()
+    if dia not in DIAS:
+        sys.exit("Dia inválido. Usa um de: %s" % ", ".join(DIAS))
+    write_semanal("sim", dia)
+    print("Check-in semanal ligado (%s). O hook lembra no início de sessão; "
+          "para lembrete fora das sessões, agenda na tua ferramenta (ex.: /schedule)." % dia)
+
+
+def optout():
+    write_semanal("nao", read_semanal()["dia"])
+    print("Check-in semanal desligado.")
+
+
+def lembrete():
+    cfg = read_semanal()
+    if cfg["ativo"] != "sim":
+        return
+    if (PROFILE / "quiz" / ("%s.md" % week_id())).exists():
+        return
+    hoje = datetime.date.today().weekday()
+    alvo = DIAS.index(cfg["dia"]) if cfg["dia"] in DIAS else 0
+    if hoje >= alvo:
+        print("[TheMagicToolKit] Check-in semanal por fazer (%s). Pergunta à pessoa se quer fazê-lo agora: "
+              "python3 scripts/weekly.py quiz -i" % week_id())
+
+
 def status():
     w = week_id()
     print("Semana %s" % w)
+    cfg = read_semanal()
+    print("  semanal    %s%s" % ("ligado (%s)" % cfg["dia"] if cfg["ativo"] == "sim" else "desligado",
+                                 "" if (PROFILE / "semanal.md").exists() else " [por perguntar]"))
     for label, p in (("perfil", PROFILE / "PROFILE.md"), ("quiz", PROFILE / "quiz" / (w + ".md")),
                      ("relatório", PROFILE / "relatorios" / (w + ".md"))):
         print("  %-10s %s" % (label, "OK" if p.exists() else "por fazer"))
@@ -143,10 +184,12 @@ def status():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", nargs="?", choices=["init", "quiz", "report"])
+    ap.add_argument("cmd", nargs="?", choices=["init", "quiz", "report", "optin", "optout", "lembrete"])
     ap.add_argument("-i", "--interativo", action="store_true")
+    ap.add_argument("--dia")
     a = ap.parse_args()
-    {"init": init, "quiz": lambda: quiz(a.interativo), "report": report, None: status}[a.cmd]()
+    {"init": init, "quiz": lambda: quiz(a.interativo), "report": report, "optin": lambda: optin(a.dia),
+     "optout": optout, "lembrete": lembrete, None: status}[a.cmd]()
 
 
 if __name__ == "__main__":

@@ -21,11 +21,15 @@ this toolkit, the person's profile, and the right skill per task.
 
 0. If the person sent you this repository link, they want it set up —
    that is the request. Welcome it, then follow `BOOTSTRAP.md`:
-   read what you already know about them first (memory, past chats,
-   projects — only with their permission), pre-fill the quiz, ask
-   only the gaps, and install the session hook where the tool
-   supports it. In a web chat without filesystem access, run the
-   quiz in conversation and hand them their profile to save.
+   run `bash scripts/install.sh` (dry-run), ask the person to reply
+   **`authorized`** (and specify which memory/context sources you may
+   read), then run `bash scripts/install.sh --apply --authorized`
+   (must return `STATUS: AUTHORIZED`), pre-fill the quiz from
+   authorized sources, ask only the gaps, ask at the end of the quiz
+   whether they want the weekly check-in/report (`profile/semanal.md`),
+   and install the session hook where supported. In a web chat without
+   filesystem access, require `authorized`, run the quiz + weekly
+   question in conversation, and hand them their profile to save.
 1. Read `AGENTS.md`, `_shared/REGRAS.md` and
    `_shared/CONTRATO-OUTPUT.md`.
 2. If `profile/PROFILE.md` does not exist, run the deep quiz in

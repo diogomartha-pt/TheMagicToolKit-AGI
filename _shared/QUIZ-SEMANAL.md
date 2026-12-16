@@ -1,13 +1,17 @@
-# Quiz semanal
+# Quiz semanal (opcional — escolhido no quiz de implementação)
 
-Cinco minutos por semana para a biblioteca acompanhar o teu uso real.
-É opcional; sem quiz o toolkit funciona na mesma, só deixa de se ajustar a ti.
+Cinco minutos por semana para a biblioteca acompanhar o teu uso real e
+entregar prioridades + novidades relevantes. É opcional: no fim do quiz
+de implementação (`quiz/QUIZ.md` / `scripts/quiz.py`) escolhes se queres
+ativar, e podes ligar/desligar a qualquer momento:
+- Ligar: `python3 scripts/weekly.py optin --dia segunda`
+- Desligar: `python3 scripts/weekly.py optout`
 
 ## Como correr
 1. `python3 scripts/weekly.py quiz` cria `profile/quiz/AAAA-Www.md` (ou `-i` para responder no terminal).
 2. Responde às 7 perguntas, uma ou duas linhas cada.
 3. A IA pode propor respostas a partir da memória, **só das fontes listadas em
-   `profile/PROFILE.md`** (permissão por fonte, ver `CONTEXTO-MEMORIA.md`).
+   `profile/PROFILE.md` / `profile/AUTHORIZED.md`** (ver `CONTEXTO-MEMORIA.md`).
    Tu corriges; a tua resposta vale mais do que o contexto lido.
 
 ## Perguntas
@@ -20,9 +24,8 @@ Cinco minutos por semana para a biblioteca acompanhar o teu uso real.
 7. Que notícias ou temas queres acompanhar?
 
 ## O que acontece com as respostas
-- 1–3 e 4 alimentam o relatório (`RELATORIO-SEMANAL.md`).
-- 5 e 6 viram **propostas de diff** a uma skill, pelo funil do `OBSERVER.md`.
-  Nada entra na biblioteca sem aprovação.
-- 7 define o que o relatório procura nas novidades.
+- 1–4 alimentam o relatório (`RELATORIO-SEMANAL.md` via `python3 scripts/weekly.py report`).
+- 5 e 6 viram **propostas de diff** a uma skill, pelo funil do `OBSERVER.md`
+  (nada entra na biblioteca sem aprovação).
+- 7 junta-se a `profile/fontes.md` para a secção de novidades do relatório.
 - Segredos, dados de clientes e terceiros nunca entram nas respostas nem no perfil.
-- Pedir "esquece X" apaga X de `profile/` e confirma a remoção.

@@ -33,10 +33,12 @@ sabe de ti, pergunta só o que falta e instala-se como hook onde a
 ferramenta o permite.
 
 A IA lê o [`BOOTSTRAP.md`](BOOTSTRAP.md) e faz a sequência completa
-numa sessão: clona, mostra o dry-run da instalação, com o teu OK liga
-o **hook de arranque** (ativo em cada sessão), conduz logo o **quiz
-profundo**, gera o teu perfil local e propõe as tuas skills nucleares
-para aprovares. Sem perfil, nenhuma tarefa genérica começa.
+numa sessão: clona, mostra o dry-run da instalação, pede confirmação
+**`authorized`** (`STATUS: AUTHORIZED`), liga o **hook de arranque**
+(ativo em cada sessão), conduz logo o **quiz de implementação**
+(perguntando no fim se queres o **acompanhamento semanal**), gera o teu
+perfil local e propõe as tuas skills nucleares para aprovares. Sem
+`AUTHORIZED` e perfil, nenhuma tarefa genérica começa.
 
 Nota honesta: agentes com acesso a ficheiros/terminal fazem isto de
 ponta a ponta. Chats web sem esse acesso conduzem o quiz em conversa,
@@ -93,7 +95,9 @@ instalas o repo
 ```bash
 git clone https://github.com/diogomartha-pt/TheMagicToolKit-AGI.git
 cd TheMagicToolKit-AGI
-bash scripts/install.sh --apply   # liga aos teus agentes + hook de sessão
+bash scripts/install.sh                        # dry-run (STATUS: PENDING_AUTHORIZATION)
+bash scripts/install.sh --apply --authorized   # instala com recibo STATUS: AUTHORIZED
+python3 scripts/quiz.py --authorized           # quiz + pergunta se queres semanal
 ```
 
 A partir daí fica **sempre ativo**: o hook de arranque corre em cada
