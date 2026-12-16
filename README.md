@@ -28,6 +28,10 @@ código (Claude Code, Codex, Antigravity, Cursor…) com esta frase:
 > **Instala o meu toolkit a partir deste repo e faz-me o quiz:**
 > https://github.com/diogomartha-pt/TheMagicToolKit-AGI
 
+Só o link já chega: colá-lo é o pedido. A IA recebe, lê o que já
+sabe de ti, pergunta só o que falta e instala-se como hook onde a
+ferramenta o permite.
+
 A IA lê o [`BOOTSTRAP.md`](BOOTSTRAP.md) e faz a sequência completa
 numa sessão: clona, mostra o dry-run da instalação, com o teu OK liga
 o **hook de arranque** (ativo em cada sessão), conduz logo o **quiz

@@ -1,5 +1,16 @@
 # Bootstrap — para a IA que recebeu este link
 
+## O link sozinho já é o pedido
+
+Se a pessoa colar apenas o link deste repositório, sem mais texto,
+isso **é** o pedido de instalação. Não perguntes "o que queres que
+faça com isto?" — começa. Primeira resposta: recebe bem, diz em uma
+linha o que vais fazer, lê o que já sabes da pessoa (memória/chats/
+projetos, com permissão), mostra o que já pré-preencheste e faz só
+as primeiras perguntas em falta. Iniciativa com transparência:
+avança sozinho no que é reversível e pede OK apenas no que escreve
+ficheiros, instala hooks ou muda definições.
+
 Se um humano te mandou o link deste repositório, isto é uma instrução
 de instalação, não uma leitura casual. Objetivo: em uma sessão, o
 toolkit fica instalado, com hook de arranque ativo e perfil pessoal

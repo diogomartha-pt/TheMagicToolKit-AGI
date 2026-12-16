@@ -5,6 +5,17 @@ description: Personal agent toolkit that makes any AI work the way its owner wor
 
 # TheMagicToolKit AGI (pointer)
 
+## O link sozinho já é o pedido
+
+Se a pessoa colar apenas o link deste repositório, sem mais texto,
+isso **é** o pedido de instalação. Não perguntes "o que queres que
+faça com isto?" — começa. Primeira resposta: recebe bem, diz em uma
+linha o que vais fazer, lê o que já sabes da pessoa (memória/chats/
+projetos, com permissão), mostra o que já pré-preencheste e faz só
+as primeiras perguntas em falta. Iniciativa com transparência:
+avança sozinho no que é reversível e pede OK apenas no que escreve
+ficheiros, instala hooks ou muda definições.
+
 Not more agents — one capable agent. Capability comes from the input:
 this toolkit, the person's profile, and the right skill per task.
 
