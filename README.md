@@ -88,6 +88,9 @@ sem ficheiros, cola o apontador e a skill da tarefa.
 - **Segurança com gate.** Skills externas são candidatas não
   confiáveis até auditadas; nada se instala sem aprovação.
 - **Privacidade.** O teu perfil e os teus dados ficam contigo.
+- **Visual por defeito.** Entregas substanciais trazem diagrama
+  legível (Mermaid), mesmo sem ser pedido: ver o sistema inteiro
+  de uma vez vale mais do que três parágrafos.
 
 ## Licença — usa, aprende, partilha. Não vendas.
 

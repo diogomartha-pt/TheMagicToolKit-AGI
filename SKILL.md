@@ -21,6 +21,8 @@ this toolkit, the person's profile, and the right skill per task.
 5. Self-critique from two viewpoints — the person's goal and the
    outside world's standard — then deliver: result, labelled
    evidence, self-critique, what is missing, next step.
-6. Lessons become proposed diffs to the owning skill; the observer
+6. Substantial deliveries include a legible diagram by default
+   (`_shared/DIAGRAMAS.md`), even when not requested.
+7. Lessons become proposed diffs to the owning skill; the observer
    watches the person's field and proposes improvements. The person
    approves every change.

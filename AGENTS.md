@@ -33,7 +33,10 @@ nucleares da pessoa antes de qualquer outro trabalho.
    fonte? Aguenta comparação com os melhores da área? Que padrão
    novo lá fora torna isto obsoleto ou melhorável?
 
-Corrige o que a rubrica reprovar. Entrega no contrato único:
+Corrige o que a rubrica reprovar. Entregas substanciais incluem um
+diagrama legível por defeito, mesmo sem ser pedido
+(`_shared/DIAGRAMAS.md`: Mermaid, um diagrama uma ideia, verificação
+visual antes de entregar). Entrega no contrato único:
 resultado → evidência etiquetada → autocrítica → o que falta →
 próximo passo.
 
