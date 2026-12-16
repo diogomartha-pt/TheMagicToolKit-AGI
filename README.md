@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="TheMagicToolKit AGI" width="100%"></p>
 
 <p align="center">
-  <img alt="Licença: PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/licen%C3%A7a-PolyForm%20Noncommercial%201.0.0-blue">
+  <img alt="Licença: MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue">
   <img alt="Contexto por tarefa: até ~2.300 palavras" src="https://img.shields.io/badge/contexto%2Ftarefa-%E2%89%A4%202.300%20palavras-green">
   <img alt="Dependências: nenhuma" src="https://img.shields.io/badge/depend%C3%AAncias-nenhuma-lightgrey">
   <img alt="Funciona com qualquer IA" src="https://img.shields.io/badge/funciona%20com-qualquer%20IA-purple">
@@ -116,22 +116,15 @@ sem ficheiros, cola o apontador e a skill da tarefa.
 - **Smooth Operator.** Transparência subtil e opcional: mostra o
   processo e a lógica de como chegou lá, sem ruído — silencioso,
   smooth ou detalhado, à escolha de cada pessoa.
-- **Visual por defeito.** Entregas substanciais trazem diagrama
-  legível (Mermaid), mesmo sem ser pedido: ver o sistema inteiro
-  de uma vez vale mais do que três parágrafos.
+- **Visual por defeito.** Quando um diagrama ajuda a ver o sistema inteiro de uma vez,
+  ele vem incluído (Mermaid) — sem forçar onde não acrescenta e
+  respeitando sempre as regras da ferramenta onde estás.
 
-## Licença — usa, aprende, partilha. Não vendas.
+## Licença — open source, para toda a gente
 
-Este projeto é **source-available** sob a
-[PolyForm Noncommercial License 1.0.0](LICENSE): podes usar, estudar,
-modificar e partilhar para fins não comerciais, mantendo o aviso de
-copyright. **Não podes vender este toolkit, nem versões derivadas
-dele, nem usá-lo como produto comercial.** Para uso comercial,
-contacta o autor.
-
-Nota honesta de terminologia: por proibir uso comercial, não é
-"open source" na definição OSI — é código aberto para uso livre não
-comercial. Preferimos dizer isto claramente a usar o rótulo errado.
+**MIT.** Usa, copia, modifica, vende, mete no teu produto — só mantém
+o aviso de copyright. Sem gates, sem pedir permissão, sem letra
+pequena. Era suposto toda a gente poder usar, e agora pode.
 
 ## Contribuir
 

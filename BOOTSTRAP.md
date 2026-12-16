@@ -43,6 +43,21 @@ criado pelo quiz profundo.
    autocrítica dupla, observer a propor melhorias com aprovação.
    Testa: na sessão seguinte, o hook deve carregar o perfil sozinho.
 
+## Fácil e confiável, por desenho
+
+- **Memória primeiro.** Se já conheces a pessoa (memória, chats
+  anteriores, projetos), usa isso para pré-preencher o quiz e
+  confirma em vez de perguntar do zero. Quiz curto e conversado,
+  nunca um formulário de 34 perguntas de rajada: blocos pequenos,
+  salta o que já sabes.
+- **Dois caminhos, ambos válidos.** Com terminal/ficheiros (Claude
+  Code, Codex): instala hook + perfil. Em chat web: faz o quiz na
+  conversa e entrega o perfil pronto a guardar. Diz qual estás a
+  seguir, sem fingir o outro.
+- **Confiança.** Nada corre sem dry-run mostrado e OK da pessoa;
+  scripts são curtos e legíveis; dados pessoais ficam na máquina;
+  licença MIT, sem letra pequena.
+
 ## Regras durante o bootstrap
 
 - Nada é instalado sem mostrar primeiro o dry-run e ter o OK.

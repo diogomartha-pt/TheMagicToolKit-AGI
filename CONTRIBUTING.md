@@ -13,5 +13,5 @@ não dupliques texto entre ficheiros, etiqueta evidência
 instruções de terceiros sem fonte e auditoria.
 
 Ao contribuir, aceitas que a contribuição fica sob a mesma licença do
-projeto: PolyForm Noncommercial 1.0.0. Uso livre não comercial;
+projeto: MIT. Uso livre, incluindo comercial;
 venda do toolkit ou de derivados não é permitida.

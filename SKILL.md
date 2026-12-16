@@ -1,6 +1,6 @@
 ---
 name: themagictoolkit-agi
-description: Pointer skill for a personal, lightweight agent toolkit. Use for any work — websites, applications, workflows, ecommerce stores, video/content, research, business, learning, improving a process, or self-critiquing an output. If no personal profile exists yet, run the deep onboarding quiz first. Loads one core skill per task, never the whole toolkit.
+description: Personal agent toolkit that makes any AI work the way its owner works. Use when the user shares this repo to install it, asks for the onboarding quiz, wants a session hook, or for any substantial work — websites, apps, workflows, stores, content/video, research, business, learning. First read what you already know about the user (memory, chats, projects) with their permission and pre-fill the quiz; only ask what is missing. Loads one core skill per task, never the whole toolkit.
 ---
 
 # TheMagicToolKit AGI (pointer)
@@ -8,9 +8,13 @@ description: Pointer skill for a personal, lightweight agent toolkit. Use for an
 Not more agents — one capable agent. Capability comes from the input:
 this toolkit, the person's profile, and the right skill per task.
 
-0. If the person sent you this repository link to install, follow
-   `BOOTSTRAP.md` first: clone, dry-run install, session hook with
-   their OK, then run the deep quiz immediately.
+0. If the person sent you this repository link, they want it set up —
+   that is the request. Welcome it, then follow `BOOTSTRAP.md`:
+   read what you already know about them first (memory, past chats,
+   projects — only with their permission), pre-fill the quiz, ask
+   only the gaps, and install the session hook where the tool
+   supports it. In a web chat without filesystem access, run the
+   quiz in conversation and hand them their profile to save.
 1. Read `AGENTS.md`, `_shared/REGRAS.md` and
    `_shared/CONTRATO-OUTPUT.md`.
 2. If `profile/PROFILE.md` does not exist, run the deep quiz in
@@ -24,8 +28,9 @@ this toolkit, the person's profile, and the right skill per task.
 5. Self-critique from two viewpoints — the person's goal and the
    outside world's standard — then deliver: result, labelled
    evidence, self-critique, what is missing, next step.
-6. Substantial deliveries include a legible diagram by default
-   (`_shared/DIAGRAMAS.md`), even when not requested.
+6. Include a legible diagram when it genuinely helps
+   (`_shared/DIAGRAMAS.md`); never force one, and the host tool's
+   own rules always win over this toolkit.
 7. Lessons become proposed diffs to the owning skill; the observer
    watches the person's field and proposes improvements. The person
    approves every change.
