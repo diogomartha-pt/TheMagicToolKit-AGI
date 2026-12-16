@@ -29,12 +29,11 @@ criado pelo quiz profundo.
    `bash scripts/install.sh --apply --authorized` (ou `--with-deskdive`
    se quiser instalar já o controlo desktop Rust **DeskDive** + MCP stdio).
    Isto imprime `STATUS: AUTHORIZED`, liga o apontador/hook e executa
-   automaticamente **`python3 scripts/discover.py`** e
-   **`python3 scripts/organize.py`**, que leem todo o ambiente local
-   (memória dos agentes, projetos ativos vs parados, stack, sessões,
-   skills/bloat e DeskDive, sem tocar em segredos e **sem apagar nada**)
-   e geram `profile/INTEGRATION.md` + `profile/MAPA-FICHEIROS.md`
-   (explicando o que é o quê, o que faz e para que serve).
+   automaticamente **`discover.py`**, **`organize.py`** e **`connections.py`**,
+   que leem todo o ambiente local (memória dos agentes, projetos ativos vs
+   parados, stack, MCPs/APIs/Apps já instalados, skills/bloat e DeskDive, sem
+   tocar em segredos e **sem apagar nada**) e geram `profile/INTEGRATION.md`,
+   `profile/MAPA-FICHEIROS.md` e `profile/CONNECTIONS.md`.
 3. **Apresenta logo o mapa e sugestões Smooth Operator.** Lê
    `profile/INTEGRATION.md` e mostra à pessoa o mapa visual (Mermaid) do
    que ela já usa, o que está ativo, que conflitos/bloat limpar (sem apagar

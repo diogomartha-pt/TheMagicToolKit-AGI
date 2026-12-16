@@ -271,13 +271,17 @@ EOF
       python3 "$ROOT/scripts/organize.py"
       python3 "$ROOT/scripts/organize.py" --limpar-skills-antigas
     fi
+    if [ -f "$ROOT/scripts/connections.py" ]; then
+      python3 "$ROOT/scripts/connections.py"
+    fi
   fi
 
   echo
   echo "Próximo passo Smooth Operator:"
-  echo "  1. Revê o mapa de integração e o mapa dos teus ficheiros:"
+  echo "  1. Revê os mapas gerados (integração, ficheiros e MCPs/APIs/Apps):"
   echo "     - $ROOT/profile/INTEGRATION.md"
   echo "     - $ROOT/profile/MAPA-FICHEIROS.md"
+  echo "     - $ROOT/profile/CONNECTIONS.md"
   echo "  2. Fecha o quiz rápido (inclui opção de limpar skills antigas + semanal): python3 \"$ROOT/scripts/quiz.py\" --authorized"
 else
   echo

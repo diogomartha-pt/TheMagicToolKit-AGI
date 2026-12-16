@@ -168,6 +168,27 @@ def main() -> int:
             ).lower()
             limpar_antigas = org_ans in ("sim", "s", "yes", "y")
 
+        # Pergunta opcional Conexões (MCPs / APIs / Apps que já usa + poda de placeholders)
+        podar_mcps = False
+        if (root / "scripts/connections.py").exists():
+            if not (root / "profile/connections.json").exists():
+                subprocess.run([sys.executable, str(root / "scripts/connections.py")], check=False)
+            conn_p = root / "profile/connections.json"
+            if conn_p.exists():
+                cdata = json.loads(conn_p.read_text(encoding="utf-8"))
+                ready_mcps = sorted({m["name"] for m in cdata.get("mcps", []) if m.get("status") == "READY"})
+                dead_mcps = [m for m in cdata.get("mcps", []) if m.get("status") in ("PLACEHOLDER", "DEMO_BLOAT")]
+                apps_names = [a["name"] for a in cdata.get("apps", [])[:8]]
+                print(f"\n--- Conexões detetadas (MCPs, APIs e Apps que já usas) ---")
+                print(f"  MCPs prontos: {', '.join(ready_mcps) or 'nenhum'}")
+                print(f"  Apps úteis:   {', '.join(apps_names) or 'padrão'}")
+                if dead_mcps:
+                    mcp_ans = ask(
+                        f"Detetei {len(dead_mcps)} entrada(s) MCP com chave placeholder/demo a gastar contexto.\n"
+                        "Queres limpá-las com backup reversível em ~/.toolkit-archive/? (sim/não) [não]:"
+                    ).lower()
+                    podar_mcps = mcp_ans in ("sim", "s", "yes", "y")
+
         # Pergunta opcional DeskDive quando ainda não está instalado
         instalar_dd = False
         if not deskdive.get("installed") and (root / "scripts/deskdive.sh").exists():
@@ -198,6 +219,12 @@ def main() -> int:
     if limpar_antigas:
         subprocess.run(
             [sys.executable, str(root / "scripts/organize.py"), "--limpar-skills-antigas", "--apply", "--authorized"],
+            check=False,
+        )
+
+    if podar_mcps:
+        subprocess.run(
+            [sys.executable, str(root / "scripts/connections.py"), "--prune-placeholders", "--apply", "--authorized"],
             check=False,
         )
 

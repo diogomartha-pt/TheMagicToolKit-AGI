@@ -9,7 +9,7 @@ say_warn(){ echo "  !!   $1"; warn=$((warn+1)); }
 say_fail(){ echo "  XX   $1"; fail=$((fail+1)); }
 
 echo "== Verificação do setup: $ROOT"
-for f in SKILL.md AGENTS.md BOOTSTRAP.md _shared/REGRAS.md _shared/SMOOTH-OPERATOR.md quiz/QUIZ.md scripts/install.sh scripts/discover.py scripts/organize.py scripts/evolve.py scripts/deskdive.sh hooks/session-start.sh; do
+for f in SKILL.md AGENTS.md BOOTSTRAP.md _shared/REGRAS.md _shared/SMOOTH-OPERATOR.md quiz/QUIZ.md scripts/install.sh scripts/discover.py scripts/organize.py scripts/connections.py scripts/evolve.py scripts/deskdive.sh hooks/session-start.sh; do
   [ -f "$ROOT/$f" ] && say_ok "existe $f" || say_fail "falta $f"
 done
 
@@ -46,6 +46,10 @@ fi
 
 if [ -f "$ROOT/profile/MAPA-FICHEIROS.md" ]; then
   say_ok "mapa de organização gerado sem apagar nada (profile/MAPA-FICHEIROS.md)"
+fi
+
+if [ -f "$ROOT/profile/CONNECTIONS.md" ]; then
+  say_ok "mapa de conexões MCPs/APIs/Apps gerado (profile/CONNECTIONS.md)"
 fi
 
 if [ -f "$ROOT/profile/PROFILE.md" ]; then
