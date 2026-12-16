@@ -26,7 +26,7 @@ através de um quiz profundo de arranque.
 código (Claude Code, Codex, Antigravity, Cursor…) com esta frase:
 
 > **Instala o meu toolkit a partir deste repo e faz-me o quiz:**
-> https://github.com/diogomarthapt-dotcom/TheMagicToolKit-AGI
+> https://github.com/diogomartha-pt/TheMagicToolKit-AGI
 
 A IA lê o [`BOOTSTRAP.md`](BOOTSTRAP.md) e faz a sequência completa
 numa sessão: clona, mostra o dry-run da instalação, com o teu OK liga
@@ -87,7 +87,7 @@ instalas o repo
 ## Começar
 
 ```bash
-git clone https://github.com/diogomarthapt-dotcom/TheMagicToolKit-AGI.git
+git clone https://github.com/diogomartha-pt/TheMagicToolKit-AGI.git
 cd TheMagicToolKit-AGI
 bash scripts/install.sh --apply   # liga aos teus agentes + hook de sessão
 ```

@@ -1,7 +1,7 @@
 # Instalar — 3 passos, depois fica sempre ativo
 
 ```bash
-git clone https://github.com/diogomarthapt-dotcom/TheMagicToolKit-AGI.git
+git clone https://github.com/diogomartha-pt/TheMagicToolKit-AGI.git
 cd TheMagicToolKit-AGI
 bash scripts/install.sh          # dry-run: mostra o que faria
 bash scripts/install.sh --apply  # instala
