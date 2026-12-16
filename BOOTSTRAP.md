@@ -16,18 +16,24 @@ criado pelo quiz profundo.
    `bash scripts/install.sh --apply`. Isto liga o apontador às pastas
    de skills dos agentes e regista o hook de arranque de sessão
    (`hooks/session-start.sh`) onde a ferramenta o suporta.
-3. **Faz logo o quiz.** Sem esperar por outra tarefa: conduz
+3. **Lê o contexto existente, com permissão.** Antes do quiz, pede
+   autorização fonte a fonte para ler memória do agente, chats e
+   sessões anteriores, projetos e documentos da pessoa
+   (`_shared/CONTEXTO-MEMORIA.md`). Extrai padrões — trabalho
+   recorrente, ferramentas, critério demonstrado, foco atual —
+   para pré-preencher o quiz e direcionar as skills. Sem OK, não lês.
+4. **Faz logo o quiz.** Sem esperar por outra tarefa: conduz
    `quiz/QUIZ.md` em conversa, em blocos, com perguntas de
    aprofundamento quando a resposta for vaga. Não é um formulário
    para despachar — é onde aprendes o trabalho, o foco, o critério
    e os gates da pessoa.
-4. **Gera o perfil.** Escreve `profile/PROFILE.md` a partir das
+5. **Gera o perfil.** Escreve `profile/PROFILE.md` a partir das
    respostas. O perfil é local e privado; nunca o publiques nem o
    commites.
-5. **Propõe as skills nucleares.** A partir do perfil, propõe 5–11
+6. **Propõe as skills nucleares.** A partir do perfil, propõe 5–11
    skills com workflow, checklist e teste de validação, para a pessoa
    aprovar antes de criar. Nunca 100 skills; uma dona por capacidade.
-6. **Confirma o arranque.** Explica em 3 linhas o que ficou ativo:
+7. **Confirma o arranque.** Explica em 3 linhas o que ficou ativo:
    hook em cada sessão, 1 skill por tarefa, diagrama por defeito,
    autocrítica dupla, observer a propor melhorias com aprovação.
    Testa: na sessão seguinte, o hook deve carregar o perfil sozinho.

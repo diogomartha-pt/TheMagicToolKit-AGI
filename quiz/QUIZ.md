@@ -1,6 +1,8 @@
 # Quiz profundo de arranque
 
-Responde com honestidade e detalhe. Cada resposta decide skills,
+Se autorizares, a IA lê primeiro a memória, chats e projetos que já
+tens no ambiente e pré-preenche o que conseguir — tu confirmas e
+corriges. Responde com honestidade e detalhe. Cada resposta decide skills,
 processos e vigilância do teu toolkit. Podes correr
 `python3 scripts/quiz.py` para gerar o perfil automaticamente, ou
 entregar este ficheiro preenchido à tua IA e pedir-lhe que gere o

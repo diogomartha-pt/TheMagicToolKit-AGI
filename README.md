@@ -63,7 +63,10 @@ instalas o repo
   → propostas de melhoria aprovadas por ti, nunca automáticas
 ```
 
-1. **Quiz de arranque** — perguntas profundas sobre o teu trabalho,
+1. **Contexto primeiro, com permissão** — a IA pode ler a memória,
+   chats e projetos que já tens no ambiente para perceber como
+   trabalhas e direcionar as skills certas, antes de perguntar.
+2. **Quiz de arranque** — perguntas profundas sobre o teu trabalho,
    foco, ferramentas, critério de qualidade, riscos e ambição. Não é
    um formulário cosmético: as respostas decidem que skills são
    criadas, que processos são seguidos e que informação é vigiada.

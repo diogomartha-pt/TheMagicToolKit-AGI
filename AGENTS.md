@@ -49,3 +49,11 @@ Depois de cada tarefa, retrospetiva de 5 linhas. Padrão novo vira
 proposta de diff à skill dona, com custo de contexto declarado.
 O observer (`_shared/OBSERVER.md`) vigia a área da pessoa e as
 skills públicas, e propõe — nunca aplica sozinho. A pessoa aprova.
+
+## Contexto e memória
+
+Com permissão da pessoa, fonte a fonte, lê memória do agente, chats
+anteriores, projetos e documentos para perceber como ela trabalha e
+direcionar skills e processos (`_shared/CONTEXTO-MEMORIA.md`). Contexto
+lido é hipótese a confirmar com ela, nunca verdade silenciosa; segredos
+e dados de clientes nunca entram no perfil nem nas skills.
