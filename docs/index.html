@@ -25,7 +25,7 @@ a{color:var(--ac)}
 <button data-p="custom">À medida (Custom)</button>
 <button data-p="full" class="on">Completo (Full)</button></p>
 <div class="grid">
-<section class="card"><div class="mut">Módulos ativos</div><div class="kpi" id="kpi">7/7</div>
+<section class="card"><div class="mut">Módulos ativos</div><div class="kpi" id="kpi">8/8</div>
 <div class="bar"><i id="bar" style="width:100%"></i></div>
 <p class="mut">Carga por tarefa: regras + 1 skill. Contexto poupado na casa dos 80–97% face à biblioteca bruta.</p></section>
 <section class="card"><div class="mut">Como começar</div>
@@ -42,14 +42,15 @@ const M=[["skill_finder","1. Skill Finder (core)","Router leve: carrega só 1 sk
 ["oportunidades","4. Procura de oportunidades","Lacunas, sugestões e próximos passos."],
 ["rotinas","5. Notificações & rotinas","Lembretes e relatórios periódicos."],
 ["checks","6. Code checks & qualidade","Lint, scan de segredos e verificação do setup."],
-["rust","7. Otimização Rust & stdlib","Zero dependências externas; poda de contexto 80–100%."]];
+["rust","7. Otimização Rust & stdlib","Zero dependências externas; poda de contexto 80–100%."],
+["tokens","8. Economia de tokens","Micro-skills aprendidas e poda de ferramentas mortas; medir antes/depois."]];
 let on=Object.fromEntries(M.map(m=>[m[0],true])),preset="full";
 const $=id=>document.getElementById(id);
 function render(){
  $("mods").innerHTML=M.map(m=>`<div class="mod"><div><b>${m[1]}</b><p>${m[2]}</p></div>
  <button ${m[3]?"disabled":""} onclick="tog('${m[0]}')" class="${on[m[0]]?"on":""}">${on[m[0]]?"ON":"OFF"}</button></div>`).join("");
  const n=Object.values(on).filter(Boolean).length;
- $("kpi").textContent=n+"/7";$("bar").style.width=(n/7*100)+"%";
+ $("kpi").textContent=n+"/8";$("bar").style.width=(n/8*100)+"%";
  $("presetTag").textContent="modo: "+preset;
  document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p===preset));
 }
