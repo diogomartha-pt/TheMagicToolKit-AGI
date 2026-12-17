@@ -6,6 +6,8 @@
   <img alt="Dependências: nenhuma" src="https://img.shields.io/badge/depend%C3%AAncias-nenhuma-lightgrey">
   <img alt="Funciona com qualquer IA" src="https://img.shields.io/badge/funciona%20com-qualquer%20IA-purple">
 </p>
+> 🪄 **Mini-app (abre no browser):** https://diogomartha-pt.github.io/TheMagicToolKit-AGI/ — presets Lite/Custom/Full e módulos opt-in, 1 ficheiro, 0 dependências.
+
 
 **Não precisas de mais agentes. Precisas de um agente capaz.**
 
